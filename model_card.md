@@ -62,7 +62,7 @@ print(tok.decode(out[0][inputs.input_ids.shape[1]:], skip_special_tokens=True))
 - Each pair: `prompt` (user message), `chosen` (rubric-aligned response), `rejected` (one of: advice-jumping, toxic positivity, minimizing, clinical, resource-listing).
 - Optional: extend via `scripts/rlaif_generate.py` which uses Claude Haiku to generate + judge candidate responses.
 
-Training data and rubric: [github.com/<your-username>/eq-dpo](https://github.com/) (replace with your URL once pushed).
+Training data and rubric were developed in a private repository; the rubric used to construct the pairs is reproduced in full above (see "What this model does"). The dataset itself is not redistributed.
 
 ## Training config
 
