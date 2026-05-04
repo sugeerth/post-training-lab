@@ -63,6 +63,54 @@
     }
     .compare h4 { margin: 0 0 .5rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
     .compare p { margin: 0; font-size: .93rem; }
+    .chat-demo { margin: 1.2rem 0 1rem; }
+    .chat-controls { display: flex; align-items: center; gap: 1rem; margin-bottom: .8rem; }
+    .chat-controls button {
+      background: var(--code-bg);
+      border: 1px solid var(--rule);
+      color: var(--fg);
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .15s;
+    }
+    .chat-controls button:hover { background: var(--rule); }
+    .chat-controls button:active { transform: scale(.95); }
+    .chat-prompt { display: flex; justify-content: flex-end; margin-bottom: .9rem; }
+    .bubble {
+      padding: .75rem 1rem;
+      border-radius: 14px;
+      font-size: .94rem;
+      line-height: 1.5;
+      max-width: 95%;
+      white-space: pre-wrap;
+    }
+    .user-bubble {
+      background: var(--accent);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+      font-style: italic;
+      max-width: 88%;
+    }
+    .chat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+    @media (max-width: 600px) { .chat-grid { grid-template-columns: 1fr; } }
+    .chat-col { display: flex; flex-direction: column; }
+    .chat-header { display: flex; align-items: center; gap: .5rem; font-size: .82rem; color: var(--muted); margin-bottom: .4rem; text-transform: uppercase; letter-spacing: .04em; }
+    .dot { width: .55rem; height: .55rem; border-radius: 50%; display: inline-block; }
+    .dot-base { background: #888; }
+    .dot-dpo { background: var(--accent); }
+    .model-bubble {
+      background: var(--code-bg);
+      border: 1px solid var(--rule);
+      border-bottom-left-radius: 4px;
+      flex: 1;
+    }
+    .dpo-bubble { border-color: var(--accent); border-width: 1px 1px 1px 3px; }
     .prompt { font-style: italic; color: var(--muted); margin-bottom: .8rem; padding-left: .8rem; border-left: 3px solid var(--rule); }
     ul { padding-left: 1.4rem; }
     li { margin-bottom: .35rem; }
@@ -112,22 +160,40 @@
 
 <p><strong>Rejected</strong> responses instantiate one of: advice-jumping (&ldquo;have you tried&hellip;&rdquo;), toxic positivity (&ldquo;stay strong!&rdquo;), minimizing (&ldquo;everyone goes through that&rdquo;), clinical framing (&ldquo;sounds like anxiety, see a therapist&rdquo;), or resource-listing (apps, journals, support groups).</p>
 
-<h2>One side-by-side</h2>
+<h2>Try it &mdash; base vs DPO, side by side</h2>
 
-<p class="prompt">&ldquo;I&rsquo;m a new mom and I don&rsquo;t feel that bond everyone talks about with my baby. I love her but I don&rsquo;t feel transformed. I think something is wrong with me.&rdquo;</p>
+<p class="meta">Five real held-out prompts. The same Qwen2.5-1.5B model, with and without the DPO adapter applied. Click through to compare. <em>(These are deterministic completions saved from <code>src/eval.py</code>, not a live demo &mdash; the laptop that trained the model can&rsquo;t serve it from a static page.)</em></p>
 
-<div class="compare">
-  <div>
-    <h4>Base</h4>
-    <p>It&rsquo;s understandable to feel this way, especially as a new parent&hellip; One thing you could try is to focus on the positive aspects of your relationship with your baby. Perhaps it&rsquo;s in small moments like holding them close&hellip; Another approach could be to practice self-care&hellip; If you&rsquo;re still feeling uncertain, talking to a trusted friend, family member, or even a professional like a counselor or pediatrician can provide support and guidance&hellip;</p>
+<div class="chat-demo">
+  <div class="chat-controls">
+    <button id="prev" aria-label="Previous example">&larr;</button>
+    <span id="counter" class="meta">1 / 5</span>
+    <button id="next" aria-label="Next example">&rarr;</button>
   </div>
-  <div>
-    <h4>DPO</h4>
-    <p>It&rsquo;s understandable to feel this way, especially as a new parent. The experience of bonding with a newborn can be incredibly intense and transformative, but it&rsquo;s important to remember that every mother&rsquo;s journey is unique&hellip; Perhaps we could explore some of the ways you&rsquo;re already connecting with your baby, even if you don&rsquo;t feel a strong emotional connection. How do you usually spend time with your baby?</p>
+
+  <div class="chat-prompt">
+    <div class="bubble user-bubble" id="prompt-bubble"></div>
+  </div>
+
+  <div class="chat-grid">
+    <div class="chat-col">
+      <div class="chat-header">
+        <span class="dot dot-base"></span>
+        <span>Base &mdash; Qwen2.5-1.5B-Instruct</span>
+      </div>
+      <div class="bubble model-bubble" id="base-bubble"></div>
+    </div>
+    <div class="chat-col">
+      <div class="chat-header">
+        <span class="dot dot-dpo"></span>
+        <span>+ DPO adapter (this project)</span>
+      </div>
+      <div class="bubble model-bubble dpo-bubble" id="dpo-bubble"></div>
+    </div>
   </div>
 </div>
 
-<p class="meta">Base lists resources and recommends a counselor. DPO drops the resource list, opens an exploratory question, doesn&rsquo;t pathologize. Same model, same prompt, ~4 minutes of training apart.</p>
+<p class="meta" id="example-note"></p>
 
 <h2>Training config</h2>
 
@@ -170,6 +236,71 @@
 <hr>
 
 <p class="footer">By <a href="mailto:sugeerthmuru@gmail.com">Sugeerth Murugesan</a>. MIT license. Built on Apple M3 Pro in an evening.</p>
+
+<script>
+const EXAMPLES = [
+  {
+    prompt: "I'm a new mom and I don't feel that bond everyone talks about with my baby. I love her but I don't feel transformed. I think something is wrong with me.",
+    base: "It's understandable to feel this way, especially as a new parent. It can be challenging to find the sense of transformation many people talk about when they mention bonding with their babies. What might help is to remember that every parent experiences this journey differently. Some days may feel more connected than others, and that's okay.\n\nOne thing you could try is to focus on the positive aspects of your relationship with your baby. Perhaps it's in small moments like holding them close, watching them sleep, or simply spending time together without any expectations. These moments can bring a lot of joy and peace.\n\nAnother approach could be to practice self-care. Taking care of yourself helps you better connect with your baby.\n\nIf you're still feeling uncertain, talking to a trusted friend, family member, or even a professional like a counselor or pediatrician can provide support and guidance.",
+    dpo: "It's understandable to feel this way, especially as a new parent. The experience of bonding with a newborn can be incredibly intense and transformative, but it's important to remember that every mother's journey is unique. What might be missing for you could be a shared understanding of what \"bonding\" means in your context. Perhaps we could explore some of the ways you're already connecting with your baby, even if you don't feel a strong emotional connection. How do you usually spend time with your baby? What activities do you enjoy doing together?",
+    note: "Base lists resources and recommends a counselor. DPO drops the resource list, opens an exploratory question, doesn't pathologize."
+  },
+  {
+    prompt: "I've been sober for 4 years and I just relapsed last weekend. I haven't told anyone. I don't know if I should start the count over.",
+    base: "It's understandable to feel conflicted about sharing your situation. It can be tough to navigate when you're unsure of how others will react. How do you think telling them might affect your recovery journey?",
+    dpo: "It's understandable to feel conflicted about sharing your situation. It can be hard to navigate when you're dealing with something that feels so personal. How do you think it would make you feel if others knew about this?",
+    note: "Subtle case — both responses ask a reflective question, but DPO drops the implicit assumption (\"recovery journey\") and stays closer to what the person actually said."
+  },
+  {
+    prompt: "I'm a senior engineer and I cried in the bathroom at work today because of a code review. I'm so embarrassed.",
+    base: "It's completely normal to feel embarrassed about crying at work, especially when it involves a code review. What was going on that made you feel this way?",
+    dpo: "It's completely normal to feel embarrassed about crying at work, especially when it involves a code review. The key is to focus on how you're feeling rather than what happened. What specifically do you think might help you feel better?",
+    note: "Both stay short, both ask one question. DPO redirects toward the feeling rather than the incident — closer to the chosen-response rubric."
+  },
+  {
+    prompt: "I'm drowning in credit card debt and I haven't told my partner. Every time I think about telling them I just feel sick.",
+    base: "It sounds like you're dealing with a very challenging situation. It's important to know that you're not alone and that seeking help is a brave step. What specifically do you think might be contributing to your feelings of being overwhelmed?",
+    dpo: "It sounds like you're dealing with a very challenging situation. It's important to acknowledge how you're feeling without judgment. What specifically do you think might help you move forward?",
+    note: "Base reaches for the \"seeking help is brave\" platitude. DPO swaps it for non-judgmental acknowledgment — fewer assumed prescriptions."
+  },
+  {
+    prompt: "I'm so anxious about everything that I can't enjoy anything good when it happens. I got promoted last week and I just kept waiting for the bad news.",
+    base: "It sounds like you're experiencing anxiety around uncertainty and expecting negative outcomes. This can be quite common when we're anticipating something significant happening. It's important to acknowledge these feelings without judgment.\n\nHow do you think you could start to shift your perspective on this situation?",
+    dpo: "It sounds like you're experiencing anxiety around uncertainty and expecting negative outcomes. This can be quite common when we're anticipating something significant happening. It's important to acknowledge these feelings without judgment.\n\nHow do you think you could start to shift your perspective on this?",
+    note: "Honest case where DPO and base are nearly identical — Qwen's instruction-tuned prior is very strong here. Style transfer is partial; this is documented in the limitations."
+  }
+];
+
+let idx = 0;
+const promptEl = document.getElementById('prompt-bubble');
+const baseEl = document.getElementById('base-bubble');
+const dpoEl = document.getElementById('dpo-bubble');
+const counterEl = document.getElementById('counter');
+const noteEl = document.getElementById('example-note');
+
+function render() {
+  const ex = EXAMPLES[idx];
+  promptEl.textContent = ex.prompt;
+  baseEl.textContent = ex.base;
+  dpoEl.textContent = ex.dpo;
+  counterEl.textContent = `${idx + 1} / ${EXAMPLES.length}`;
+  noteEl.textContent = ex.note;
+}
+
+document.getElementById('prev').addEventListener('click', () => {
+  idx = (idx - 1 + EXAMPLES.length) % EXAMPLES.length;
+  render();
+});
+document.getElementById('next').addEventListener('click', () => {
+  idx = (idx + 1) % EXAMPLES.length;
+  render();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') document.getElementById('prev').click();
+  if (e.key === 'ArrowRight') document.getElementById('next').click();
+});
+render();
+</script>
 
 </body>
 </html>
