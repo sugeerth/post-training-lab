@@ -3,17 +3,17 @@
     "base": "Qwen/Qwen2.5-1.5B-Instruct",
     "adapter": "/Users/fullfocus/dpo_project/checkpoints/qwen-eq-dpo/final"
   },
-  "n_eval": 18,
+  "n_eval": 21,
   "reward_accuracy": {
     "implicit_reward_accuracy": 1.0,
-    "implicit_reward_mean_margin": 4.627623664008246,
-    "length_normalized_logprob_accuracy": 0.16666666666666666,
-    "length_normalized_mean_margin": -0.42853475160812016,
-    "n": 18
+    "implicit_reward_mean_margin": 5.621866861979167,
+    "length_normalized_logprob_accuracy": 0.19047619047619047,
+    "length_normalized_mean_margin": -0.6263726441933176,
+    "n": 21
   },
   "win_rate": {
     "judged": false,
     "reason": "ANTHROPIC_API_KEY not set \u2014 completions saved, judging skipped.",
-    "n": 18
+    "n": 21
   }
 }

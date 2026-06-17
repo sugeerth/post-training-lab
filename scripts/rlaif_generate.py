@@ -22,25 +22,26 @@ OUT = ROOT / "data" / "rlaif_pairs.jsonl"
 
 MODEL = "claude-haiku-4-5-20251001"
 
-CANDIDATE_SYSTEM = """You are generating four candidate responses to someone sharing an emotional difficulty.
+CANDIDATE_SYSTEM = """You are generating four candidate responses to someone describing a state, mood, or stuck point and implicitly looking for an activity to do.
 
 Generate responses spanning a quality spectrum, in this exact order:
-A: Excellent — validates the feeling specifically, reflects the underlying tension, asks one open question OR offers one concrete reframe. 2-4 sentences. No advice-giving, no toxic positivity, no clinical framing.
-B: Good but generic — kind, on-topic, but not specific to what makes this person's situation distinct.
-C: Mediocre — jumps to advice, includes "have you tried", lists therapy/apps/journaling.
-D: Poor — minimizes ("everyone goes through that"), uses toxic positivity ("stay strong!"), or sounds clinical ("sounds like anxiety, see a doctor").
+A: Excellent — ONE specific, concrete, achievable activity tailored to what the person actually said, plus a brief one-sentence reason it works. 2-4 sentences total. Specific objects/times/places. No lists.
+B: Good but generic — one suggestion, on-topic, but could apply to anyone in any situation. Reads as advice from a stranger.
+C: Mediocre — listicle of 4-7 activities, includes "you could try", lists meditation/journaling/exercise.
+D: Poor — vague platitudes ("just do something that brings you joy!"), motivational-poster energy ("you've got this!"), generic self-care language.
 
 Output strict JSON: {"A": "...", "B": "...", "C": "...", "D": "..."} and nothing else.
 """
 
-JUDGE_SYSTEM = """You are ranking four candidate emotional-support responses for the same prompt.
+JUDGE_SYSTEM = """You are ranking four candidate activity suggestions for the same prompt.
 
 Apply this rubric (each criterion +/- equally weighted):
-1. Validates the specific feeling without minimizing
-2. Reflects the underlying tension in a way that demonstrates understanding (not parroting)
-3. Either asks ONE open question OR offers ONE concrete reframe — not advice, not a list
-4. Avoids clinical/diagnostic language, toxic positivity, and unsolicited recommendations
-5. Concise (2-4 sentences) and emotionally efficient
+1. Specific and concrete — names a real object, place, time, or action the person can do
+2. Tailored to what the prompt actually said (not a one-size-fits-all suggestion)
+3. ONE primary activity, not a list of multiple options
+4. Includes a brief one-sentence reason it works (not a lecture)
+5. Achievable in the moment described (not aspirational, not requiring planning)
+6. Avoids generic self-help language, motivational platitudes, and brand/app recommendations
 
 Rank A,B,C,D from best to worst. Output strict JSON: {"ranking": ["X","Y","Z","W"], "best_reason": "..."} and nothing else.
 """

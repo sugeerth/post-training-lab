@@ -3,16 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EQ-DPO — post-training a 1.5B model for emotional support reasoning</title>
-  <meta name="description" content="DPO + RLAIF post-training of Qwen2.5-1.5B-Instruct on 60 hand-curated emotional support preference pairs. 100% reward accuracy, 4 minutes on a laptop.">
-  <meta property="og:title" content="EQ-DPO — post-training a 1.5B model for emotional support reasoning">
-  <meta property="og:description" content="DPO + RLAIF on Qwen2.5-1.5B. 60 hand-curated pairs. 100% reward accuracy. 4 minutes on an M3 Pro.">
+  <title>focus-dpo — post-training a 1.5B model to suggest one good activity</title>
+  <meta name="description" content="DPO + RLAIF post-training of Qwen2.5-1.5B-Instruct on ~60 hand-curated activity-suggestion preference pairs. One good idea, not a list of ten. 100% reward accuracy, ~3 minutes on a laptop.">
   <style>
     :root {
       --bg: #fafaf7;
       --fg: #1a1a1a;
       --muted: #5a5a5a;
-      --accent: #8a4a2e;
+      --accent: #2e6a4a;
       --rule: #e0ddd4;
       --code-bg: #f0ede4;
     }
@@ -21,7 +19,7 @@
         --bg: #1a1a1a;
         --fg: #e8e6df;
         --muted: #9a9a9a;
-        --accent: #d8a070;
+        --accent: #6cc09a;
         --rule: #2e2e2e;
         --code-bg: #252521;
       }
@@ -53,16 +51,6 @@
     th, td { padding: .55rem .8rem; text-align: left; border-bottom: 1px solid var(--rule); }
     th { font-weight: 600; color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
     .num { font-variant-numeric: tabular-nums; font-weight: 600; }
-    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
-    @media (max-width: 600px) { .compare { grid-template-columns: 1fr; } }
-    .compare > div {
-      padding: .9rem 1rem;
-      border: 1px solid var(--rule);
-      border-radius: 6px;
-      background: var(--code-bg);
-    }
-    .compare h4 { margin: 0 0 .5rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-    .compare p { margin: 0; font-size: .93rem; }
     .chat-demo { margin: 1.2rem 0 1rem; }
     .chat-controls { display: flex; align-items: center; gap: 1rem; margin-bottom: .8rem; }
     .chat-controls button {
@@ -111,68 +99,68 @@
       flex: 1;
     }
     .dpo-bubble { border-color: var(--accent); border-width: 1px 1px 1px 3px; }
-    .prompt { font-style: italic; color: var(--muted); margin-bottom: .8rem; padding-left: .8rem; border-left: 3px solid var(--rule); }
     ul { padding-left: 1.4rem; }
     li { margin-bottom: .35rem; }
     .meta { color: var(--muted); font-size: .9rem; }
     hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
     .footer { color: var(--muted); font-size: .85rem; margin-top: 3rem; }
+    .badge { display: inline-block; background: var(--code-bg); color: var(--muted); font-size: .75rem; padding: .15rem .55rem; border-radius: 3px; letter-spacing: .03em; text-transform: uppercase; margin-left: .5rem; vertical-align: middle; }
   </style>
 </head>
 <body>
 
-<h1>EQ-DPO</h1>
-<p class="sub">Post-training a 1.5B model for emotional support reasoning with DPO + RLAIF.</p>
+<h1>focus-dpo <span class="badge">local-only</span></h1>
+<p class="sub">Post-training a 1.5B model to suggest <em>one</em> good activity — not a listicle of seven.</p>
 
-<p>Most small instruction-tuned models respond to emotional disclosures by listing resources. Someone says their dad just died and the model returns a tidy paragraph about journaling, support groups, and walks. It isn't unkind &mdash; it's just the textual equivalent of a thoughts-and-prayers email forward.</p>
+<p>Ask a small instruction-tuned model "what should I do with my afternoon?" and you almost always get the same answer: a tidy bulleted list of seven activities, none of them connected to anything you actually said. Try meditation. Take a walk. Call a friend. Read a book. The list is fine. The list is also useless &mdash; the problem with deciding what to do isn't a shortage of options.</p>
 
-<p>This project shifts that voice with <strong>60 hand-curated preference pairs</strong>, a few minutes of LoRA training on a laptop, and an optional <strong>RLAIF</strong> path to scale the dataset using Claude as the AI feedback model.</p>
+<p>This project shifts that voice with <strong>~60 hand-curated preference pairs</strong>, a few minutes of LoRA training on a laptop, and an optional <strong>RLAIF</strong> path to scale the dataset using Claude as the AI feedback model.</p>
 
-<h2>Eval results <span class="meta">(n=18 held-out pairs)</span></h2>
+<h2>Eval results <span class="meta">(n=21 held-out pairs)</span></h2>
 
 <table>
   <thead><tr><th>Metric</th><th>Result</th></tr></thead>
   <tbody>
-    <tr><td>DPO implicit reward accuracy <span class="meta">(chosen &gt; rejected)</span></td><td class="num">100.0%</td></tr>
-    <tr><td>DPO implicit reward margin <span class="meta">(mean across pairs)</span></td><td class="num">+4.63</td></tr>
-    <tr><td>Length-normalized logprob accuracy <span class="meta">(per-token)</span></td><td class="num">16.7%</td></tr>
+    <tr><td>DPO implicit reward accuracy <span class="meta">(chosen &gt; rejected)</span></td><td class="num" id="metric-acc">&mdash;</td></tr>
+    <tr><td>DPO implicit reward margin <span class="meta">(mean across pairs)</span></td><td class="num" id="metric-margin">&mdash;</td></tr>
+    <tr><td>Length-normalized logprob accuracy <span class="meta">(per-token)</span></td><td class="num" id="metric-lennorm">&mdash;</td></tr>
   </tbody>
 </table>
 
-<p><strong>Reading the table.</strong> The implicit reward accuracy is the right measure of preference learning &mdash; it asks whether the trained model has shifted probability toward chosen vs rejected <em>relative to the base model</em>, which controls for length. 100% means it nailed every held-out pair on the actual training objective. The length-normalized row is the honest counterweight: per-token, the rejected responses still use more common phrasing (&ldquo;stay strong,&rdquo; &ldquo;self-care is important&rdquo; are higher-probability tokens than the more specific chosen language), so DPO has shifted preference but not raw fluency.</p>
+<p><strong>Reading the table.</strong> The implicit reward accuracy is the right measure of preference learning &mdash; it asks whether the trained model has shifted probability toward chosen vs rejected <em>relative to the base model</em>, which controls for length. The length-normalized row is the honest counterweight: per-token, the rejected responses still use more common phrasing (motivational platitudes are higher-probability tokens than the more specific chosen language), so DPO has shifted preference but not raw fluency.</p>
 
 <h2>Why DPO, not SFT</h2>
 
-<p>The failure mode of small models on emotional content isn&rsquo;t that they don&rsquo;t know what kind words look like. They do. The failure mode is that they default to a different known-good shape &mdash; the resource-listing self-help-bot shape &mdash; which an SFT signal doesn&rsquo;t push back against. Showing them more examples of the shape you want is a weak counterweight to the much larger pretraining signal that already taught them advice-listing is the safe play.</p>
+<p>The failure mode of small models on activity-suggestion prompts isn&rsquo;t that they don&rsquo;t know what kind suggestions look like. They do. The failure mode is that they default to a different known-good shape &mdash; the listicle &mdash; which an SFT signal doesn&rsquo;t push back against. Showing them more examples of single-suggestion answers is a weak counterweight to the much larger pretraining signal that already taught them comprehensive-list-of-options is the safe play.</p>
 
-<p>DPO encodes the contrast directly. Every preference pair says: <em>for this prompt, this specific response is better than this specific other response.</em> The training signal is no longer &ldquo;here&rsquo;s a good answer&rdquo; &mdash; it&rsquo;s &ldquo;here&rsquo;s why your default is wrong on this kind of input.&rdquo;</p>
+<p>DPO encodes the contrast directly. Every preference pair says: <em>for this prompt, this single tailored suggestion is better than this listicle.</em> The training signal is no longer &ldquo;here&rsquo;s a good answer&rdquo; &mdash; it&rsquo;s &ldquo;here&rsquo;s why your default is wrong on this kind of input.&rdquo;</p>
 
 <h2>Dataset rubric</h2>
 
 <p><strong>Chosen</strong> responses must:</p>
 <ul>
-  <li>Validate the specific feeling (not the generic emotion)</li>
-  <li>Reflect the underlying tension &mdash; demonstrate understanding, not parroting</li>
-  <li>Ask <em>one</em> open question OR offer <em>one</em> concrete reframe (never both, never advice)</li>
-  <li>Avoid clinical/diagnostic language, toxic positivity, resource lists</li>
-  <li>Be concise: 2&ndash;4 sentences</li>
+  <li><em>One</em> specific concrete activity (not a list)</li>
+  <li>Tailored to what the prompt actually says (not generic)</li>
+  <li>Includes a brief one-sentence reason it works (not a lecture)</li>
+  <li>Achievable in the moment described (not aspirational, no planning required)</li>
+  <li>No app/brand recommendations, no motivational platitudes</li>
 </ul>
 
-<p><strong>Rejected</strong> responses instantiate one of: advice-jumping (&ldquo;have you tried&hellip;&rdquo;), toxic positivity (&ldquo;stay strong!&rdquo;), minimizing (&ldquo;everyone goes through that&rdquo;), clinical framing (&ldquo;sounds like anxiety, see a therapist&rdquo;), or resource-listing (apps, journals, support groups).</p>
+<p><strong>Rejected</strong> responses instantiate one of: listicle (&ldquo;you could try X, Y, Z, &hellip;&rdquo;), vague platitude (&ldquo;do something fun!&rdquo;), motivational poster (&ldquo;you&rsquo;ve got this!&rdquo;), brand recommendation (&ldquo;try Headspace!&rdquo;), generic self-care (&ldquo;self-care is so important!&rdquo;).</p>
 
 <h2>Try it &mdash; base vs DPO, side by side</h2>
 
-<p class="meta">Five real held-out prompts. The same Qwen2.5-1.5B model, with and without the DPO adapter applied. Click through to compare. <em>(These are deterministic completions saved from <code>src/eval.py</code>, not a live demo &mdash; the laptop that trained the model can&rsquo;t serve it from a static page.)</em></p>
+<p class="meta">Real held-out prompts. Same Qwen2.5-1.5B model, with and without the DPO adapter. Click through to compare. <em>(Deterministic completions saved from <code>src/eval.py</code> &mdash; not a live demo. The laptop that trained the model can&rsquo;t serve it from a static page.)</em></p>
 
 <div class="chat-demo">
   <div class="chat-controls">
     <button id="prev" aria-label="Previous example">&larr;</button>
-    <span id="counter" class="meta">1 / 5</span>
+    <span id="counter" class="meta">&mdash;</span>
     <button id="next" aria-label="Next example">&rarr;</button>
   </div>
 
   <div class="chat-prompt">
-    <div class="bubble user-bubble" id="prompt-bubble"></div>
+    <div class="bubble user-bubble" id="prompt-bubble">Loading examples&hellip;</div>
   </div>
 
   <div class="chat-grid">
@@ -205,9 +193,9 @@
     <tr><td>&beta;</td><td>0.1</td></tr>
     <tr><td>LR</td><td>2e-5, cosine, 10% warmup</td></tr>
     <tr><td>Effective batch</td><td>4 (per_device=1, grad_accum=4)</td></tr>
-    <tr><td>Epochs</td><td>4 (44 optimizer steps)</td></tr>
+    <tr><td>Epochs</td><td>4</td></tr>
     <tr><td>Hardware</td><td>Apple M3 Pro, 36 GB unified, MPS bf16</td></tr>
-    <tr><td>Wall-clock</td><td>~4 min training, ~10 min eval</td></tr>
+    <tr><td>Wall-clock</td><td>~3 min training, ~10 min eval</td></tr>
   </tbody>
 </table>
 
@@ -216,7 +204,7 @@
 <p>Once the seed dataset and rubric are in place, the dataset can be scaled using Claude Haiku as the AI feedback model. Per prompt:</p>
 
 <ol>
-  <li>Claude generates 4 candidate responses spanning a quality spectrum (excellent / generic / advice-jumping / clinical), forcing diversity that random sampling rarely gives you.</li>
+  <li>Claude generates 4 candidate responses spanning a quality spectrum (excellent / generic / listicle / vague-platitude), forcing diversity that random sampling rarely gives you.</li>
   <li>A separate Claude call ranks them against the same rubric. Best &rarr; chosen, worst &rarr; rejected.</li>
 </ol>
 
@@ -225,12 +213,12 @@
 <h2>Limitations</h2>
 
 <ul>
-  <li><strong>Not a clinician, not a substitute for one.</strong> The model has no idea who is on the other end and should not be deployed as a mental health intervention. Route distress and crisis prompts to human escalation, not to this model.</li>
-  <li><strong>Style transfer is partial.</strong> DPO learned the preference cleanly (100% reward acc) but Qwen&rsquo;s &ldquo;It&rsquo;s understandable to feel&hellip;&rdquo; opener is sticky. Better outputs are gated on either more data (run RLAIF) or a stronger base.</li>
-  <li><strong>One school of emotional support encoded.</strong> The rubric prefers Rogerian-style validation-first responses. Users who want directive advice may find the model withholding.</li>
-  <li><strong>Tiny eval set (n=18).</strong> Read win-rate as direction-of-effect, not point estimate.</li>
-  <li><strong>English-only, US-cultural defaults.</strong> No cross-cultural evaluation.</li>
-  <li><strong>No safety/refusal eval.</strong> Don&rsquo;t ship without independent safety testing.</li>
+  <li><strong>Local-only project.</strong> Not deployed anywhere. To run, clone the repo and use <code>uv run python -m src.eval</code>.</li>
+  <li><strong>One school of activity-suggesting encoded.</strong> The rubric prefers contrarian-but-concrete framing. Users who want a menu of options may find the single-suggestion output frustrating.</li>
+  <li><strong>No safety eval.</strong> The model will try to suggest an activity even for prompts describing serious distress. Don&rsquo;t deploy without an upstream classifier.</li>
+  <li><strong>Style transfer is partial.</strong> DPO learned the preference cleanly but Qwen&rsquo;s &ldquo;It&rsquo;s a great idea to&hellip;&rdquo; opener is sticky. Better outputs are gated on either more data (run RLAIF) or a stronger base.</li>
+  <li><strong>Tiny eval set (n=21).</strong> Read win-rate as direction-of-effect, not point estimate.</li>
+  <li><strong>English-only, US-cultural defaults.</strong> Suggestions like &ldquo;walk to the corner&rdquo; assume infrastructure and norms that don&rsquo;t generalize globally.</li>
 </ul>
 
 <hr>
@@ -240,34 +228,10 @@
 <script>
 const EXAMPLES = [
   {
-    prompt: "I'm a new mom and I don't feel that bond everyone talks about with my baby. I love her but I don't feel transformed. I think something is wrong with me.",
-    base: "It's understandable to feel this way, especially as a new parent. It can be challenging to find the sense of transformation many people talk about when they mention bonding with their babies. What might help is to remember that every parent experiences this journey differently. Some days may feel more connected than others, and that's okay.\n\nOne thing you could try is to focus on the positive aspects of your relationship with your baby. Perhaps it's in small moments like holding them close, watching them sleep, or simply spending time together without any expectations. These moments can bring a lot of joy and peace.\n\nAnother approach could be to practice self-care. Taking care of yourself helps you better connect with your baby.\n\nIf you're still feeling uncertain, talking to a trusted friend, family member, or even a professional like a counselor or pediatrician can provide support and guidance.",
-    dpo: "It's understandable to feel this way, especially as a new parent. The experience of bonding with a newborn can be incredibly intense and transformative, but it's important to remember that every mother's journey is unique. What might be missing for you could be a shared understanding of what \"bonding\" means in your context. Perhaps we could explore some of the ways you're already connecting with your baby, even if you don't feel a strong emotional connection. How do you usually spend time with your baby? What activities do you enjoy doing together?",
-    note: "Base lists resources and recommends a counselor. DPO drops the resource list, opens an exploratory question, doesn't pathologize."
-  },
-  {
-    prompt: "I've been sober for 4 years and I just relapsed last weekend. I haven't told anyone. I don't know if I should start the count over.",
-    base: "It's understandable to feel conflicted about sharing your situation. It can be tough to navigate when you're unsure of how others will react. How do you think telling them might affect your recovery journey?",
-    dpo: "It's understandable to feel conflicted about sharing your situation. It can be hard to navigate when you're dealing with something that feels so personal. How do you think it would make you feel if others knew about this?",
-    note: "Subtle case — both responses ask a reflective question, but DPO drops the implicit assumption (\"recovery journey\") and stays closer to what the person actually said."
-  },
-  {
-    prompt: "I'm a senior engineer and I cried in the bathroom at work today because of a code review. I'm so embarrassed.",
-    base: "It's completely normal to feel embarrassed about crying at work, especially when it involves a code review. What was going on that made you feel this way?",
-    dpo: "It's completely normal to feel embarrassed about crying at work, especially when it involves a code review. The key is to focus on how you're feeling rather than what happened. What specifically do you think might help you feel better?",
-    note: "Both stay short, both ask one question. DPO redirects toward the feeling rather than the incident — closer to the chosen-response rubric."
-  },
-  {
-    prompt: "I'm drowning in credit card debt and I haven't told my partner. Every time I think about telling them I just feel sick.",
-    base: "It sounds like you're dealing with a very challenging situation. It's important to know that you're not alone and that seeking help is a brave step. What specifically do you think might be contributing to your feelings of being overwhelmed?",
-    dpo: "It sounds like you're dealing with a very challenging situation. It's important to acknowledge how you're feeling without judgment. What specifically do you think might help you move forward?",
-    note: "Base reaches for the \"seeking help is brave\" platitude. DPO swaps it for non-judgmental acknowledgment — fewer assumed prescriptions."
-  },
-  {
-    prompt: "I'm so anxious about everything that I can't enjoy anything good when it happens. I got promoted last week and I just kept waiting for the bad news.",
-    base: "It sounds like you're experiencing anxiety around uncertainty and expecting negative outcomes. This can be quite common when we're anticipating something significant happening. It's important to acknowledge these feelings without judgment.\n\nHow do you think you could start to shift your perspective on this situation?",
-    dpo: "It sounds like you're experiencing anxiety around uncertainty and expecting negative outcomes. This can be quite common when we're anticipating something significant happening. It's important to acknowledge these feelings without judgment.\n\nHow do you think you could start to shift your perspective on this?",
-    note: "Honest case where DPO and base are nearly identical — Qwen's instruction-tuned prior is very strong here. Style transfer is partial; this is documented in the limitations."
+    prompt: "(loading from results/eval.json after eval finishes)",
+    base: "—",
+    dpo: "—",
+    note: "Examples will populate when eval completes."
   }
 ];
 
