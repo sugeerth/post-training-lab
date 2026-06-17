@@ -1,0 +1,36 @@
+# Eval config consumed by `src.eval.run_all`.
+#
+# - `benchmarks`: which evals to run end-to-end.
+# - `judge`: model used for LLM-as-judge benchmarks (alpaca_eval, mt_bench).
+# - `quick_sample_limits`: per-benchmark sample caps applied when --quick is on.
+
+benchmarks:
+  - ifeval
+  - mmlu
+  - gsm8k
+  - alpaca_eval
+  - mt_bench
+
+judge:
+  model: gpt-4o-mini
+  provider: openrouter
+  cache_dir: artifacts/judge_cache
+  dry_run_env: JUDGE_DRY_RUN
+
+quick_sample_limits:
+  ifeval: 20
+  mmlu: 100
+  gsm8k: 100
+  alpaca_eval: 50
+  mt_bench: 10
+
+# Default decoding settings shared across benchmarks (individual evals may
+# override these in their own task definitions).
+generation:
+  max_new_tokens: 512
+  temperature: 0.0
+  top_p: 1.0
+
+# Where evaluator writes per-tag results JSONs. `scripts/eval_baseline.py`
+# searches this directory for the produced file.
+output_dir: results
