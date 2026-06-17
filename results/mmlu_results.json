@@ -1,0 +1,5342 @@
+{
+  "summary": {
+    "base_overall": 0.44907407407407407,
+    "tuned_overall": 0.4166666666666667,
+    "delta": -0.032407407407407385,
+    "n": 216,
+    "by_subject": {
+      "philosophy": {
+        "base": 0.16666666666666666,
+        "tuned": 0.16666666666666666,
+        "delta": 0.0
+      },
+      "high_school_physics": {
+        "base": 0.25,
+        "tuned": 0.25,
+        "delta": 0.0
+      },
+      "abstract_algebra": {
+        "base": 0.4166666666666667,
+        "tuned": 0.5833333333333334,
+        "delta": 0.16666666666666669
+      },
+      "machine_learning": {
+        "base": 0.5833333333333334,
+        "tuned": 0.25,
+        "delta": -0.33333333333333337
+      },
+      "high_school_world_history": {
+        "base": 0.5,
+        "tuned": 0.4166666666666667,
+        "delta": -0.08333333333333331
+      },
+      "high_school_computer_science": {
+        "base": 0.5,
+        "tuned": 0.4166666666666667,
+        "delta": -0.08333333333333331
+      },
+      "high_school_chemistry": {
+        "base": 0.6666666666666666,
+        "tuned": 0.75,
+        "delta": 0.08333333333333337
+      },
+      "logical_fallacies": {
+        "base": 0.5,
+        "tuned": 0.5833333333333334,
+        "delta": 0.08333333333333337
+      },
+      "computer_security": {
+        "base": 0.3333333333333333,
+        "tuned": 0.3333333333333333,
+        "delta": 0.0
+      },
+      "high_school_mathematics": {
+        "base": 0.08333333333333333,
+        "tuned": 0.16666666666666666,
+        "delta": 0.08333333333333333
+      },
+      "college_mathematics": {
+        "base": 0.5833333333333334,
+        "tuned": 0.5833333333333334,
+        "delta": 0.0
+      },
+      "high_school_biology": {
+        "base": 0.5833333333333334,
+        "tuned": 0.5,
+        "delta": -0.08333333333333337
+      },
+      "professional_law": {
+        "base": 0.5833333333333334,
+        "tuned": 0.4166666666666667,
+        "delta": -0.16666666666666669
+      },
+      "management": {
+        "base": 0.75,
+        "tuned": 0.6666666666666666,
+        "delta": -0.08333333333333337
+      },
+      "miscellaneous": {
+        "base": 0.4166666666666667,
+        "tuned": 0.3333333333333333,
+        "delta": -0.08333333333333337
+      },
+      "marketing": {
+        "base": 0.5833333333333334,
+        "tuned": 0.5833333333333334,
+        "delta": 0.0
+      },
+      "elementary_mathematics": {
+        "base": 0.4166666666666667,
+        "tuned": 0.3333333333333333,
+        "delta": -0.08333333333333337
+      },
+      "global_facts": {
+        "base": 0.16666666666666666,
+        "tuned": 0.16666666666666666,
+        "delta": 0.0
+      }
+    },
+    "base_wall_s": 15.67142915725708,
+    "tuned_wall_s": 16.484977960586548
+  },
+  "base": {
+    "tag": "base",
+    "n": 216,
+    "overall_acc": 0.44907407407407407,
+    "by_subject_acc": {
+      "philosophy": 0.16666666666666666,
+      "high_school_physics": 0.25,
+      "abstract_algebra": 0.4166666666666667,
+      "machine_learning": 0.5833333333333334,
+      "high_school_world_history": 0.5,
+      "high_school_computer_science": 0.5,
+      "high_school_chemistry": 0.6666666666666666,
+      "logical_fallacies": 0.5,
+      "computer_security": 0.3333333333333333,
+      "high_school_mathematics": 0.08333333333333333,
+      "college_mathematics": 0.5833333333333334,
+      "high_school_biology": 0.5833333333333334,
+      "professional_law": 0.5833333333333334,
+      "management": 0.75,
+      "miscellaneous": 0.4166666666666667,
+      "marketing": 0.5833333333333334,
+      "elementary_mathematics": 0.4166666666666667,
+      "global_facts": 0.16666666666666666
+    },
+    "rows": [
+      {
+        "subject": "philosophy",
+        "answer": 1,
+        "pred": 2,
+        "scores": [
+          -3.631272554397583,
+          -1.256272554397583,
+          -0.3812726140022278,
+          -6.631272792816162
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -3.5302493572235107,
+          -0.7802494168281555,
+          -1.0302493572235107,
+          -2.1552493572235107
+        ],
+        "correct": true
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -1.670295000076294,
+          -1.170295000076294,
+          -1.295295000076294,
+          -1.920295000076294
+        ],
+        "correct": false
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -3.9328179359436035,
+          -0.9328179359436035,
+          -1.0578179359436035,
+          -1.4328179359436035
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -1.6920030117034912,
+          -0.442003071308136,
+          -2.567003011703491,
+          -2.442003011703491
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 1,
+        "pred": 0,
+        "scores": [
+          -0.30291593074798584,
+          -2.8029160499572754,
+          -1.8029159307479858,
+          -3.4279160499572754
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -3.9901375770568848,
+          -1.7401375770568848,
+          -0.8651375770568848,
+          -1.2401375770568848
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -2.504277229309082,
+          -2.254277229309082,
+          -0.7542772889137268,
+          -1.129277229309082
+        ],
+        "correct": true
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -1.3402198553085327,
+          -1.5902198553085327,
+          -0.7152198553085327,
+          -3.3402199745178223
+        ],
+        "correct": false
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -9.875802993774414,
+          -8.625802993774414,
+          -9.375802993774414,
+          -0.0008030289318412542
+        ],
+        "correct": true
+      },
+      {
+        "subject": "computer_security",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -3.668362617492676,
+          -0.04336252063512802,
+          -5.168362617492676,
+          -4.793362617492676
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -2.7462141513824463,
+          -0.3712140917778015,
+          -1.7462141513824463,
+          -2.7462141513824463
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 3,
+        "pred": 0,
+        "scores": [
+          -0.2931438684463501,
+          -1.79314386844635,
+          -2.9181437492370605,
+          -3.7931437492370605
+        ],
+        "correct": false
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -2.637479305267334,
+          -1.0124794244766235,
+          -1.3874794244766235,
+          -1.5124794244766235
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -3.8069088459014893,
+          -2.3069088459014893,
+          -1.5569088459014893,
+          -0.43190884590148926
+        ],
+        "correct": true
+      },
+      {
+        "subject": "philosophy",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -3.6353487968444824,
+          -2.6353487968444824,
+          -0.385348916053772,
+          -1.510348916053772
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 1,
+        "pred": 2,
+        "scores": [
+          -3.165017604827881,
+          -1.5400176048278809,
+          -0.41501757502555847,
+          -2.540017604827881
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -6.544836044311523,
+          -4.419836044311523,
+          -3.5448360443115234,
+          -0.044836029410362244
+        ],
+        "correct": true
+      },
+      {
+        "subject": "management",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -5.566208839416504,
+          -0.0662088617682457,
+          -4.566208839416504,
+          -3.191208839416504
+        ],
+        "correct": true
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -7.0072174072265625,
+          -5.3822174072265625,
+          -6.6322174072265625,
+          -0.007217524107545614
+        ],
+        "correct": true
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -5.3985161781311035,
+          -1.2735161781311035,
+          -1.3985161781311035,
+          -0.7735161185264587
+        ],
+        "correct": true
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -2.454179048538208,
+          -2.204179048538208,
+          -1.704179048538208,
+          -0.954179048538208
+        ],
+        "correct": true
+      },
+      {
+        "subject": "marketing",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -8.130821228027344,
+          -0.00582094257697463,
+          -5.6308207511901855,
+          -7.7558207511901855
+        ],
+        "correct": true
+      },
+      {
+        "subject": "management",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -5.1500091552734375,
+          -3.7750091552734375,
+          -1.0250091552734375,
+          -0.5250092148780823
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 0,
+        "pred": 0,
+        "scores": [
+          -0.19175519049167633,
+          -1.9417551755905151,
+          -3.8167552947998047,
+          -5.316755294799805
+        ],
+        "correct": true
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -2.4989094734191895,
+          -0.3739095628261566,
+          -2.3739094734191895,
+          -1.998909592628479
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -1.8717221021652222,
+          -1.2467221021652222,
+          -1.8717221021652222,
+          -1.3717221021652222
+        ],
+        "correct": true
+      },
+      {
+        "subject": "management",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -6.392358303070068,
+          -0.6423583030700684,
+          -1.1423583030700684,
+          -1.8923583030700684
+        ],
+        "correct": false
+      },
+      {
+        "subject": "philosophy",
+        "answer": 0,
+        "pred": 0,
+        "scores": [
+          -1.0103278160095215,
+          -1.3853278160095215,
+          -1.3853278160095215,
+          -2.1353278160095215
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -2.9094667434692383,
+          -1.0344667434692383,
+          -0.6594667434692383,
+          -2.6594667434692383
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -3.4734458923339844,
+          -0.8484459519386292,
+          -0.9734459519386292,
+          -1.8484458923339844
+        ],
+        "correct": false
+      },
+      {
+        "subject": "philosophy",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -5.125482559204102,
+          -0.3754827082157135,
+          -1.3754826784133911,
+          -3.0004827976226807
+        ],
+        "correct": false
+      },
+      {
+        "subject": "management",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -7.8833184242248535,
+          -0.008318537846207619,
+          -5.8833184242248535,
+          -5.6333184242248535
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -2.094780445098877,
+          -0.3447805643081665,
+          -2.094780445098877,
+          -3.719780445098877
+        ],
+        "correct": false
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 3,
+        "pred": 0,
+        "scores": [
+          -0.939685046672821,
+          -1.1896851062774658,
+          -1.4396851062774658,
+          -3.189685106277466
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 0,
+        "pred": 3,
+        "scores": [
+          -7.011972427368164,
+          -4.886972427368164,
+          -6.136972427368164,
+          -0.011972354725003242
+        ],
+        "correct": false
+      },
+      {
+        "subject": "computer_security",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -7.407055377960205,
+          -7.532055377960205,
+          -3.532055139541626,
+          -0.03205523267388344
+        ],
+        "correct": false
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -5.897363185882568,
+          -0.022363262251019478,
+          -4.272363185882568,
+          -6.772363185882568
+        ],
+        "correct": true
+      },
+      {
+        "subject": "marketing",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -10.313899040222168,
+          -0.0013991338200867176,
+          -10.501399040222168,
+          -10.688899040222168
+        ],
+        "correct": true
+      },
+      {
+        "subject": "computer_security",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -2.7141990661621094,
+          -0.5891990661621094,
+          -1.2141990661621094,
+          -2.5891990661621094
+        ],
+        "correct": false
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -10.875770568847656,
+          -9.125770568847656,
+          -0.0007709867786616087,
+          -10.125770568847656
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -2.5738306045532227,
+          -1.3238307237625122,
+          -0.9488307237625122,
+          -1.3238307237625122
+        ],
+        "correct": true
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -1.3547301292419434,
+          -0.47973012924194336,
+          -2.3547301292419434,
+          -3.8547301292419434
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -1.4607887268066406,
+          -0.8357887268066406,
+          -1.8357887268066406,
+          -1.8357887268066406
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -8.01720142364502,
+          -7.5172014236450195,
+          -0.01720128394663334,
+          -4.1422014236450195
+        ],
+        "correct": true
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 1,
+        "pred": 3,
+        "scores": [
+          -2.3301665782928467,
+          -2.0801665782928467,
+          -1.3301665782928467,
+          -0.7051666378974915
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -1.7657420635223389,
+          -0.5157420635223389,
+          -2.390742063522339,
+          -2.015742063522339
+        ],
+        "correct": true
+      },
+      {
+        "subject": "marketing",
+        "answer": 2,
+        "pred": 0,
+        "scores": [
+          -0.5131834745407104,
+          -2.01318359375,
+          -1.3881834745407104,
+          -4.38818359375
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -1.2656604051589966,
+          -1.5156604051589966,
+          -1.1406604051589966,
+          -1.7656604051589966
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -8.319452285766602,
+          -1.319451928138733,
+          -0.3194518983364105,
+          -6.944451808929443
+        ],
+        "correct": true
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -2.1212244033813477,
+          -2.6212244033813477,
+          -1.121224284172058,
+          -0.9962242841720581
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 1,
+        "pred": 2,
+        "scores": [
+          -3.047274589538574,
+          -1.7972744703292847,
+          -0.5472744703292847,
+          -1.6722744703292847
+        ],
+        "correct": false
+      },
+      {
+        "subject": "marketing",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -1.0440514087677002,
+          -1.9190514087677002,
+          -0.9190514087677002,
+          -2.2940514087677
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -2.7172460556030273,
+          -1.217246174812317,
+          -2.5922460556030273,
+          -1.717246174812317
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -1.5894827842712402,
+          -1.4644827842712402,
+          -0.9644827246665955,
+          -1.8394827842712402
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -1.9616495370864868,
+          -0.7116495370864868,
+          -1.8366495370864868,
+          -1.5866495370864868
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -1.8941683769226074,
+          -0.3941684365272522,
+          -2.1441683769226074,
+          -3.0191683769226074
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 1,
+        "pred": 2,
+        "scores": [
+          -2.433985710144043,
+          -1.8089858293533325,
+          -0.30898579955101013,
+          -4.683985710144043
+        ],
+        "correct": false
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -1.3793261051177979,
+          -0.8793261647224426,
+          -1.2543261051177979,
+          -3.254326105117798
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -3.9063687324523926,
+          -3.0313687324523926,
+          -2.6563687324523926,
+          -0.15636864304542542
+        ],
+        "correct": true
+      },
+      {
+        "subject": "global_facts",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -1.8216267824172974,
+          -0.5716267824172974,
+          -1.9466267824172974,
+          -2.321626663208008
+        ],
+        "correct": false
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -3.552635431289673,
+          -2.052635431289673,
+          -2.302635431289673,
+          -0.30263552069664
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -4.428740978240967,
+          -0.17874109745025635,
+          -2.178740978240967,
+          -3.303740978240967
+        ],
+        "correct": true
+      },
+      {
+        "subject": "marketing",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -9.626633644104004,
+          -7.126633644104004,
+          -0.0016337393317371607,
+          -8.501633644104004
+        ],
+        "correct": true
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 0,
+        "pred": 0,
+        "scores": [
+          -0.38353821635246277,
+          -2.508538246154785,
+          -2.758538246154785,
+          -2.133538246154785
+        ],
+        "correct": true
+      },
+      {
+        "subject": "global_facts",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -2.149970769882202,
+          -0.5249708294868469,
+          -1.6499707698822021,
+          -2.649970769882202
+        ],
+        "correct": false
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -3.2045817375183105,
+          -1.2045818567276,
+          -2.3295817375183105,
+          -1.7045818567276
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -2.0565788745880127,
+          -0.6815789341926575,
+          -1.8065788745880127,
+          -1.9315788745880127
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -4.546375751495361,
+          -3.5463755130767822,
+          -2.4213755130767822,
+          -0.1713756024837494
+        ],
+        "correct": true
+      },
+      {
+        "subject": "global_facts",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -1.566335916519165,
+          -1.316335916519165,
+          -1.816335916519165,
+          -2.816335916519165
+        ],
+        "correct": true
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 3,
+        "pred": 0,
+        "scores": [
+          -1.1320645809173584,
+          -1.1320645809173584,
+          -1.3820645809173584,
+          -2.8820645809173584
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -2.8633389472961426,
+          -1.7383389472961426,
+          -0.7383388876914978,
+          -1.3633389472961426
+        ],
+        "correct": false
+      },
+      {
+        "subject": "philosophy",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -3.121995687484741,
+          -1.7469956874847412,
+          -0.371995747089386,
+          -2.496995687484741
+        ],
+        "correct": false
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -4.520776271820068,
+          -3.0207760334014893,
+          -0.14577610790729523,
+          -2.8957760334014893
+        ],
+        "correct": false
+      },
+      {
+        "subject": "computer_security",
+        "answer": 1,
+        "pred": 0,
+        "scores": [
+          -0.9653535485267639,
+          -1.2153534889221191,
+          -1.3403534889221191,
+          -2.840353488922119
+        ],
+        "correct": false
+      },
+      {
+        "subject": "global_facts",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -3.043212652206421,
+          -0.4182126522064209,
+          -1.543212652206421,
+          -2.793212652206421
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -6.6124701499938965,
+          -3.4874701499938965,
+          -0.8624700903892517,
+          -0.6124700903892517
+        ],
+        "correct": true
+      },
+      {
+        "subject": "management",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -11.375207901000977,
+          -9.125207901000977,
+          -10.625207901000977,
+          -0.00020787939138244838
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -3.9255785942077637,
+          -0.17557859420776367,
+          -2.1755785942077637,
+          -4.050578594207764
+        ],
+        "correct": false
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -1.7358901500701904,
+          -0.9858901500701904,
+          -1.8608901500701904,
+          -1.2358901500701904
+        ],
+        "correct": false
+      },
+      {
+        "subject": "management",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -3.2378201484680176,
+          -0.23782020807266235,
+          -2.3628201484680176,
+          -2.7378201484680176
+        ],
+        "correct": true
+      },
+      {
+        "subject": "computer_security",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -2.6978530883789062,
+          -1.1978530883789062,
+          -0.6978530287742615,
+          -2.4478530883789062
+        ],
+        "correct": true
+      },
+      {
+        "subject": "global_facts",
+        "answer": 2,
+        "pred": 0,
+        "scores": [
+          -0.10702943056821823,
+          -5.107029438018799,
+          -4.482029438018799,
+          -3.357029438018799
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -1.3054075241088867,
+          -1.6804075241088867,
+          -0.8054074645042419,
+          -2.8054075241088867
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -1.6568549871444702,
+          -1.1568549871444702,
+          -1.5318549871444702,
+          -1.9068549871444702
+        ],
+        "correct": false
+      },
+      {
+        "subject": "marketing",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -8.752518653869629,
+          -0.0025186981074512005,
+          -6.502518653869629,
+          -9.002518653869629
+        ],
+        "correct": false
+      },
+      {
+        "subject": "management",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -3.109405994415283,
+          -1.2344058752059937,
+          -1.1094058752059937,
+          -1.1094058752059937
+        ],
+        "correct": false
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -8.822654724121094,
+          -5.010154724121094,
+          -0.010154490359127522,
+          -7.510154724121094
+        ],
+        "correct": true
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -3.1027486324310303,
+          -4.477748870849609,
+          -3.2277486324310303,
+          -0.10274864733219147
+        ],
+        "correct": true
+      },
+      {
+        "subject": "management",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -2.1699719429016113,
+          -3.7949719429016113,
+          -0.16997185349464417,
+          -4.294971942901611
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -2.069431781768799,
+          -1.8194316625595093,
+          -1.8194316625595093,
+          -1.1944316625595093
+        ],
+        "correct": false
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -2.453784227371216,
+          -0.703784167766571,
+          -1.4537842273712158,
+          -1.8287842273712158
+        ],
+        "correct": false
+      },
+      {
+        "subject": "philosophy",
+        "answer": 1,
+        "pred": 0,
+        "scores": [
+          -0.38342928886413574,
+          -1.2584292888641357,
+          -3.8834292888641357,
+          -4.758429527282715
+        ],
+        "correct": false
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -4.162829875946045,
+          -1.2878297567367554,
+          -0.6628297567367554,
+          -1.7878297567367554
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -4.173826694488525,
+          -0.1738269180059433,
+          -2.5488269329071045,
+          -2.9238269329071045
+        ],
+        "correct": true
+      },
+      {
+        "subject": "marketing",
+        "answer": 0,
+        "pred": 0,
+        "scores": [
+          -0.004622132051736116,
+          -8.567122459411621,
+          -8.004622459411621,
+          -9.567122459411621
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 1,
+        "pred": 0,
+        "scores": [
+          -0.06312281638383865,
+          -3.1881227493286133,
+          -5.313122749328613,
+          -4.438122749328613
+        ],
+        "correct": false
+      },
+      {
+        "subject": "marketing",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -6.100823879241943,
+          -0.8508238792419434,
+          -0.7258238792419434,
+          -2.4758238792419434
+        ],
+        "correct": false
+      },
+      {
+        "subject": "global_facts",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -6.519546031951904,
+          -0.01954592578113079,
+          -4.644546031951904,
+          -6.769546031951904
+        ],
+        "correct": false
+      },
+      {
+        "subject": "global_facts",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -2.709681510925293,
+          -0.8346813917160034,
+          -1.3346813917160034,
+          -2.084681510925293
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 0,
+        "pred": 0,
+        "scores": [
+          -0.6837025880813599,
+          -2.6837024688720703,
+          -2.1837024688720703,
+          -1.1837025880813599
+        ],
+        "correct": true
+      },
+      {
+        "subject": "global_facts",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -3.2428770065307617,
+          -0.8678769469261169,
+          -1.4928770065307617,
+          -1.2428770065307617
+        ],
+        "correct": false
+      },
+      {
+        "subject": "computer_security",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -1.8134379386901855,
+          -0.8134379386901855,
+          -1.4384379386901855,
+          -1.9384379386901855
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -4.585986137390137,
+          -2.9609858989715576,
+          -0.46098592877388,
+          -1.2109858989715576
+        ],
+        "correct": false
+      },
+      {
+        "subject": "computer_security",
+        "answer": 0,
+        "pred": 0,
+        "scores": [
+          -0.12614664435386658,
+          -2.2511465549468994,
+          -6.3761467933654785,
+          -8.18864631652832
+        ],
+        "correct": true
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -2.0070183277130127,
+          -1.1320183277130127,
+          -1.5070183277130127,
+          -1.6320183277130127
+        ],
+        "correct": false
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -3.1586484909057617,
+          -1.5336484909057617,
+          -1.5336484909057617,
+          -1.9086484909057617
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -1.821686863899231,
+          -2.0716867446899414,
+          -0.571686863899231,
+          -1.946686863899231
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 0,
+        "pred": 0,
+        "scores": [
+          -0.5642752051353455,
+          -1.3142752647399902,
+          -2.1892752647399902,
+          -3.0642752647399902
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -7.590620994567871,
+          -0.46562084555625916,
+          -1.4656208753585815,
+          -1.9656208753585815
+        ],
+        "correct": true
+      },
+      {
+        "subject": "philosophy",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -5.70968770980835,
+          -3.8346877098083496,
+          -1.8346877098083496,
+          -0.20968766510486603
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 2,
+        "pred": 0,
+        "scores": [
+          -0.28283342719078064,
+          -2.9078333377838135,
+          -1.907833456993103,
+          -3.4078333377838135
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -3.0069570541381836,
+          -2.3819570541381836,
+          -0.6319571137428284,
+          -1.1319570541381836
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -2.073420763015747,
+          -0.8234207630157471,
+          -1.323420763015747,
+          -1.823420763015747
+        ],
+        "correct": false
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -4.038349628448486,
+          -1.0383495092391968,
+          -0.5383495092391968,
+          -3.1633496284484863
+        ],
+        "correct": true
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -2.4332990646362305,
+          -1.30829918384552,
+          -1.30829918384552,
+          -1.68329918384552
+        ],
+        "correct": false
+      },
+      {
+        "subject": "management",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -5.212413787841797,
+          -4.337413787841797,
+          -2.962413787841797,
+          -0.08741377294063568
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -6.292699337005615,
+          -4.417699337005615,
+          -3.6676993370056152,
+          -0.0426994264125824
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -1.530198574066162,
+          -1.655198574066162,
+          -1.655198574066162,
+          -1.155198574066162
+        ],
+        "correct": false
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -3.741713523864746,
+          -0.7417134642601013,
+          -0.9917134642601013,
+          -2.116713523864746
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -1.2182061672210693,
+          -0.46820610761642456,
+          -2.8432061672210693,
+          -4.09320592880249
+        ],
+        "correct": false
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -1.899202823638916,
+          -0.7742027640342712,
+          -1.649202823638916,
+          -1.774202823638916
+        ],
+        "correct": false
+      },
+      {
+        "subject": "marketing",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -3.973637104034424,
+          -1.7236371040344238,
+          -0.22363713383674622,
+          -6.098637104034424
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 1,
+        "pred": 0,
+        "scores": [
+          -4.531276226043701,
+          -4.781276226043701,
+          -4.781276226043701,
+          -4.843776226043701
+        ],
+        "correct": false
+      },
+      {
+        "subject": "computer_security",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -1.1833064556121826,
+          -0.5583063960075378,
+          -3.4333064556121826,
+          -2.4333064556121826
+        ],
+        "correct": false
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -3.088991641998291,
+          -2.213991641998291,
+          -2.588991641998291,
+          -1.963991641998291
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -3.597466468811035,
+          -0.8474665880203247,
+          -1.3474665880203247,
+          -1.7224665880203247
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 0,
+        "pred": 0,
+        "scores": [
+          -0.7522652745246887,
+          -1.627265214920044,
+          -1.252265214920044,
+          -3.127265214920044
+        ],
+        "correct": true
+      },
+      {
+        "subject": "philosophy",
+        "answer": 1,
+        "pred": 2,
+        "scores": [
+          -3.307668447494507,
+          -2.307668447494507,
+          -0.1826685220003128,
+          -3.557668447494507
+        ],
+        "correct": false
+      },
+      {
+        "subject": "global_facts",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -3.834165573120117,
+          -0.33416548371315,
+          -2.209165573120117,
+          -1.9591654539108276
+        ],
+        "correct": true
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -9.505979537963867,
+          -6.755979537963867,
+          -6.380979537963867,
+          -0.00597974332049489
+        ],
+        "correct": false
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 3,
+        "pred": 0,
+        "scores": [
+          -0.9606392979621887,
+          -2.210639238357544,
+          -1.835639238357544,
+          -1.210639238357544
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -9.65410327911377,
+          -0.02910289727151394,
+          -3.6541028022766113,
+          -6.029102802276611
+        ],
+        "correct": true
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 1,
+        "pred": 0,
+        "scores": [
+          -1.1777489185333252,
+          -1.6777489185333252,
+          -1.3027489185333252,
+          -1.5527489185333252
+        ],
+        "correct": false
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 3,
+        "pred": 0,
+        "scores": [
+          -1.0385304689407349,
+          -1.6635304689407349,
+          -1.7885304689407349,
+          -1.5385304689407349
+        ],
+        "correct": false
+      },
+      {
+        "subject": "marketing",
+        "answer": 1,
+        "pred": 0,
+        "scores": [
+          -0.13574188947677612,
+          -2.385741949081421,
+          -4.385741710662842,
+          -4.635741710662842
+        ],
+        "correct": false
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -3.048767566680908,
+          -2.423767566680908,
+          -0.1737675964832306,
+          -4.048767566680908
+        ],
+        "correct": false
+      },
+      {
+        "subject": "philosophy",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -3.355388879776001,
+          -1.230388879776001,
+          -2.105388879776001,
+          -0.6053889393806458
+        ],
+        "correct": false
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -2.282104015350342,
+          -2.282104015350342,
+          -0.7821041345596313,
+          -1.1571041345596313
+        ],
+        "correct": true
+      },
+      {
+        "subject": "professional_law",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -1.806227445602417,
+          -1.056227445602417,
+          -0.931227445602417,
+          -2.431227445602417
+        ],
+        "correct": false
+      },
+      {
+        "subject": "management",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -2.695324420928955,
+          -2.320324420928955,
+          -0.32032445073127747,
+          -2.445324420928955
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -8.7581205368042,
+          -5.383121013641357,
+          -0.008120852522552013,
+          -5.883121013641357
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -3.4310481548309326,
+          -0.9310481548309326,
+          -1.3060481548309326,
+          -1.5560481548309326
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 2,
+        "pred": 0,
+        "scores": [
+          -1.0743275880813599,
+          -1.1993275880813599,
+          -1.6993275880813599,
+          -1.8243275880813599
+        ],
+        "correct": false
+      },
+      {
+        "subject": "management",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -7.644176006317139,
+          -5.894176006317139,
+          -0.019175861030817032,
+          -5.269176006317139
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -2.4461355209350586,
+          -1.3211355209350586,
+          -1.3211355209350586,
+          -1.0711355209350586
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -2.584993600845337,
+          -1.209993600845337,
+          -1.209993600845337,
+          -1.209993600845337
+        ],
+        "correct": false
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -1.8822412490844727,
+          -1.7572412490844727,
+          -0.8822412490844727,
+          -1.3822412490844727
+        ],
+        "correct": false
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -6.333078384399414,
+          -0.08307862281799316,
+          -2.708078622817993,
+          -4.583078384399414
+        ],
+        "correct": false
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -8.008912086486816,
+          -0.008912426419556141,
+          -5.633912563323975,
+          -5.383912563323975
+        ],
+        "correct": false
+      },
+      {
+        "subject": "computer_security",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -4.81591796875,
+          -0.06591816991567612,
+          -3.190918207168579,
+          -5.06591796875
+        ],
+        "correct": false
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -2.185108184814453,
+          -0.9351082444190979,
+          -1.0601081848144531,
+          -2.060108184814453
+        ],
+        "correct": true
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -2.3550543785095215,
+          -1.2300543785095215,
+          -0.7300543189048767,
+          -2.2300543785095215
+        ],
+        "correct": false
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 0,
+        "pred": 0,
+        "scores": [
+          -0.365634948015213,
+          -1.2406349182128906,
+          -4.365634918212891,
+          -5.990634918212891
+        ],
+        "correct": true
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -1.795296311378479,
+          -1.170296311378479,
+          -1.420296311378479,
+          -1.545296311378479
+        ],
+        "correct": true
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 1,
+        "pred": 2,
+        "scores": [
+          -3.121683120727539,
+          -1.6216830015182495,
+          -0.3716830313205719,
+          -2.746683120727539
+        ],
+        "correct": false
+      },
+      {
+        "subject": "philosophy",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -9.875960350036621,
+          -7.875959873199463,
+          -8.125960350036621,
+          -0.0009598892065696418
+        ],
+        "correct": false
+      },
+      {
+        "subject": "philosophy",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -7.008178234100342,
+          -5.383178234100342,
+          -0.00817808136343956,
+          -6.258178234100342
+        ],
+        "correct": false
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -3.1626570224761963,
+          -0.16265706717967987,
+          -2.6626570224761963,
+          -3.9126570224761963
+        ],
+        "correct": true
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -3.895261764526367,
+          -0.2702617347240448,
+          -3.145261764526367,
+          -1.7702617645263672
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -1.2298572063446045,
+          -0.3548571765422821,
+          -6.354856967926025,
+          -5.604856967926025
+        ],
+        "correct": false
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 0,
+        "pred": 0,
+        "scores": [
+          -0.926199197769165,
+          -1.051199197769165,
+          -1.551199197769165,
+          -3.551199197769165
+        ],
+        "correct": true
+      },
+      {
+        "subject": "computer_security",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -0.9942096471786499,
+          -1.61920964717865,
+          -0.8692096471786499,
+          -5.1192097663879395
+        ],
+        "correct": false
+      },
+      {
+        "subject": "computer_security",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -2.0733754634857178,
+          -3.9483754634857178,
+          -0.19837549328804016,
+          -3.8233754634857178
+        ],
+        "correct": true
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -2.033592700958252,
+          -2.283592700958252,
+          -1.1585928201675415,
+          -0.9085928201675415
+        ],
+        "correct": true
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -5.01411247253418,
+          -0.7641125321388245,
+          -1.2641124725341797,
+          -1.6391124725341797
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -2.5714547634124756,
+          -2.0714547634124756,
+          -2.0714547634124756,
+          -1.4464547634124756
+        ],
+        "correct": false
+      },
+      {
+        "subject": "global_facts",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -3.381946325302124,
+          -0.506946325302124,
+          -1.881946325302124,
+          -1.756946325302124
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -3.832350254058838,
+          -3.457350254058838,
+          -0.9573503732681274,
+          -0.5823503732681274
+        ],
+        "correct": true
+      },
+      {
+        "subject": "management",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -8.251626968383789,
+          -8.251626968383789,
+          -8.251626968383789,
+          -0.0016274316003546119
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -2.1960787773132324,
+          -1.9460787773132324,
+          -1.6960787773132324,
+          -1.6960787773132324
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -2.481703281402588,
+          -2.481703281402588,
+          -0.23170322179794312,
+          -3.856703281402588
+        ],
+        "correct": true
+      },
+      {
+        "subject": "marketing",
+        "answer": 0,
+        "pred": 0,
+        "scores": [
+          -0.6186053156852722,
+          -1.868605375289917,
+          -1.243605375289917,
+          -4.618605136871338
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -2.4036974906921387,
+          -0.5286975502967834,
+          -1.4036974906921387,
+          -2.7786974906921387
+        ],
+        "correct": false
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -4.571845054626465,
+          -0.32184529304504395,
+          -1.946845293045044,
+          -2.446845293045044
+        ],
+        "correct": true
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -2.552569627761841,
+          -0.6775696277618408,
+          -1.3025696277618408,
+          -2.427569627761841
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -3.7351694107055664,
+          -0.36016950011253357,
+          -1.485169529914856,
+          -3.2351694107055664
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 2,
+        "pred": 0,
+        "scores": [
+          -0.8622998595237732,
+          -1.737299919128418,
+          -1.112299919128418,
+          -2.737299919128418
+        ],
+        "correct": false
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -2.4508047103881836,
+          -1.0758048295974731,
+          -1.4508048295974731,
+          -1.2008048295974731
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -2.43873929977417,
+          -0.6887393593788147,
+          -1.18873929977417,
+          -2.31373929977417
+        ],
+        "correct": false
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -4.366699695587158,
+          -2.616699457168579,
+          -2.366699457168579,
+          -0.24169953167438507
+        ],
+        "correct": false
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -6.272030830383301,
+          -0.02203085646033287,
+          -4.522030830383301,
+          -4.897030830383301
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -1.3406418561935425,
+          -0.34064188599586487,
+          -3.840641975402832,
+          -5.340641975402832
+        ],
+        "correct": false
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -3.0646746158599854,
+          -0.31467461585998535,
+          -1.5646746158599854,
+          -4.939674377441406
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -7.639395236968994,
+          -4.639395236968994,
+          -5.514395236968994,
+          -0.01439507957547903
+        ],
+        "correct": false
+      },
+      {
+        "subject": "philosophy",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -4.663461685180664,
+          -0.6634618639945984,
+          -0.7884618639945984,
+          -3.913461923599243
+        ],
+        "correct": false
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -2.8321094512939453,
+          -1.4571094512939453,
+          -1.5821094512939453,
+          -2.3321094512939453
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -8.145721435546875,
+          -0.14572107791900635,
+          -2.020720958709717,
+          -8.395721435546875
+        ],
+        "correct": true
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -10.254844665527344,
+          -0.004844475071877241,
+          -5.629844665527344,
+          -7.129844665527344
+        ],
+        "correct": true
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -12.687588691711426,
+          -10.500088691711426,
+          -11.625088691711426,
+          -8.892617915989831e-05
+        ],
+        "correct": true
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -5.688714504241943,
+          -0.1887143850326538,
+          -3.3137145042419434,
+          -2.9387145042419434
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -4.855377674102783,
+          -2.4803779125213623,
+          -0.35537785291671753,
+          -1.6053779125213623
+        ],
+        "correct": false
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 1,
+        "pred": 0,
+        "scores": [
+          -0.10208074003458023,
+          -3.227080821990967,
+          -3.477080821990967,
+          -3.977080821990967
+        ],
+        "correct": false
+      },
+      {
+        "subject": "computer_security",
+        "answer": 1,
+        "pred": 0,
+        "scores": [
+          -1.0625141859054565,
+          -1.4375141859054565,
+          -1.0625141859054565,
+          -2.687514305114746
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -3.797475576400757,
+          -1.4224755764007568,
+          -0.42247554659843445,
+          -2.797475576400757
+        ],
+        "correct": true
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -5.134043216705322,
+          -0.3840433657169342,
+          -1.2590433359146118,
+          -3.6340434551239014
+        ],
+        "correct": true
+      },
+      {
+        "subject": "global_facts",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -2.737337112426758,
+          -1.2373371124267578,
+          -1.7373371124267578,
+          -2.112337112426758
+        ],
+        "correct": false
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -2.5475518703460693,
+          -0.6725519299507141,
+          -0.9225519299507141,
+          -4.797552108764648
+        ],
+        "correct": false
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -3.3162522315979004,
+          -1.06625235080719,
+          -2.0662522315979004,
+          -0.9412523508071899
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -2.2569005489349365,
+          -2.1319005489349365,
+          -2.3819005489349365,
+          -0.3819005787372589
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -1.7923862934112549,
+          -1.7923862934112549,
+          -2.042386293411255,
+          -1.2923862934112549
+        ],
+        "correct": false
+      },
+      {
+        "subject": "marketing",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -8.013442039489746,
+          -5.138442516326904,
+          -5.138442516326904,
+          -0.013442478142678738
+        ],
+        "correct": true
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -1.1712409257888794,
+          -1.4212409257888794,
+          -1.0462409257888794,
+          -2.92124080657959
+        ],
+        "correct": true
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -4.679175853729248,
+          -0.17917577922344208,
+          -2.429175853729248,
+          -2.804175853729248
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -4.003925323486328,
+          -0.253925085067749,
+          -1.878925085067749,
+          -3.503925085067749
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -1.6040788888931274,
+          -0.8540788888931274,
+          -1.6040788888931274,
+          -1.8540788888931274
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -5.638455390930176,
+          -0.013455181382596493,
+          -5.013455390930176,
+          -6.513455390930176
+        ],
+        "correct": true
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -6.638469696044922,
+          -0.013469647616147995,
+          -5.513469696044922,
+          -5.263469696044922
+        ],
+        "correct": false
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -5.4884257316589355,
+          -0.23842553794384003,
+          -1.7384254932403564,
+          -3.7384254932403564
+        ],
+        "correct": true
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -1.4295375347137451,
+          -0.5545375347137451,
+          -2.304537534713745,
+          -2.929537534713745
+        ],
+        "correct": true
+      },
+      {
+        "subject": "global_facts",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -1.809754490852356,
+          -0.43475449085235596,
+          -2.1847543716430664,
+          -2.9347543716430664
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -2.8489601612091064,
+          -0.7239601612091064,
+          -1.2239601612091064,
+          -1.8489601612091064
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -10.001078605651855,
+          -0.0010787389473989606,
+          -8.626078605651855,
+          -8.126078605651855
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -2.105020046234131,
+          -1.2300200462341309,
+          -2.605020046234131,
+          -1.7300200462341309
+        ],
+        "correct": true
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -3.481926441192627,
+          -0.6069265007972717,
+          -1.981926441192627,
+          -1.731926441192627
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 2,
+        "pred": 0,
+        "scores": [
+          -0.7994131445884705,
+          -2.4244132041931152,
+          -0.7994131445884705,
+          -4.799413204193115
+        ],
+        "correct": false
+      }
+    ],
+    "wall_s": 15.67142915725708
+  },
+  "tuned": {
+    "tag": "tuned",
+    "n": 216,
+    "overall_acc": 0.4166666666666667,
+    "by_subject_acc": {
+      "philosophy": 0.16666666666666666,
+      "high_school_physics": 0.25,
+      "abstract_algebra": 0.5833333333333334,
+      "machine_learning": 0.25,
+      "high_school_world_history": 0.4166666666666667,
+      "high_school_computer_science": 0.4166666666666667,
+      "high_school_chemistry": 0.75,
+      "logical_fallacies": 0.5833333333333334,
+      "computer_security": 0.3333333333333333,
+      "high_school_mathematics": 0.16666666666666666,
+      "college_mathematics": 0.5833333333333334,
+      "high_school_biology": 0.5,
+      "professional_law": 0.4166666666666667,
+      "management": 0.6666666666666666,
+      "miscellaneous": 0.3333333333333333,
+      "marketing": 0.5833333333333334,
+      "elementary_mathematics": 0.3333333333333333,
+      "global_facts": 0.16666666666666666
+    },
+    "rows": [
+      {
+        "subject": "philosophy",
+        "answer": 1,
+        "pred": 2,
+        "scores": [
+          -3.2553622722625732,
+          -1.8803622722625732,
+          -0.25536227226257324,
+          -3.8803622722625732
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -3.7995553016662598,
+          -0.9245553612709045,
+          -1.0495553016662598,
+          -1.6745553016662598
+        ],
+        "correct": true
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -2.6266064643859863,
+          -1.2516063451766968,
+          -1.1266063451766968,
+          -1.3766063451766968
+        ],
+        "correct": true
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -2.8598387241363525,
+          -0.8598386645317078,
+          -1.3598387241363525,
+          -1.3598387241363525
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 0,
+        "pred": 3,
+        "scores": [
+          -1.9375699758529663,
+          -1.4375699758529663,
+          -2.062570095062256,
+          -0.8125699758529663
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 1,
+        "pred": 2,
+        "scores": [
+          -2.228043556213379,
+          -2.728043556213379,
+          -0.6030436158180237,
+          -1.478043556213379
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -3.760996103286743,
+          -1.8859961032867432,
+          -0.7609960436820984,
+          -1.1359961032867432
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -2.831845283508301,
+          -2.456845283508301,
+          -0.5818454027175903,
+          -1.3318454027175903
+        ],
+        "correct": true
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -2.406588554382324,
+          -2.031588554382324,
+          -0.5315884947776794,
+          -1.9065885543823242
+        ],
+        "correct": false
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -8.065673828125,
+          -7.628173828125,
+          -7.378173828125,
+          -0.003174030687659979
+        ],
+        "correct": true
+      },
+      {
+        "subject": "computer_security",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -2.645320177078247,
+          -0.14532026648521423,
+          -4.020320415496826,
+          -3.395320177078247
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -4.021905899047852,
+          -0.7719059586524963,
+          -2.1469058990478516,
+          -1.3969058990478516
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 3,
+        "pred": 0,
+        "scores": [
+          -0.9714407324790955,
+          -1.3464407920837402,
+          -1.9714407920837402,
+          -1.8464407920837402
+        ],
+        "correct": false
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 1,
+        "pred": 3,
+        "scores": [
+          -3.163595676422119,
+          -1.9135957956314087,
+          -1.1635957956314087,
+          -1.0385957956314087
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -3.953143835067749,
+          -2.328143835067749,
+          -1.578143835067749,
+          -0.4531438648700714
+        ],
+        "correct": true
+      },
+      {
+        "subject": "philosophy",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -3.2107903957366943,
+          -2.8357903957366943,
+          -0.4607904851436615,
+          -1.3357905149459839
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 1,
+        "pred": 2,
+        "scores": [
+          -4.1942291259765625,
+          -1.3192291259765625,
+          -0.5692291855812073,
+          -2.1942291259765625
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -5.632568836212158,
+          -3.320068597793579,
+          -2.445068597793579,
+          -0.19506870210170746
+        ],
+        "correct": true
+      },
+      {
+        "subject": "management",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -4.628114700317383,
+          -0.1281144618988037,
+          -3.3781144618988037,
+          -2.7531144618988037
+        ],
+        "correct": true
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -6.389215469360352,
+          -4.889215469360352,
+          -6.014215469360352,
+          -0.014215514995157719
+        ],
+        "correct": true
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -4.7088236808776855,
+          -1.5838239192962646,
+          -0.9588238596916199,
+          -0.9588238596916199
+        ],
+        "correct": false
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -3.3710312843322754,
+          -1.4960312843322754,
+          -1.4960312843322754,
+          -1.8710312843322754
+        ],
+        "correct": false
+      },
+      {
+        "subject": "marketing",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -6.9557671546936035,
+          -0.018267253413796425,
+          -4.8932671546936035,
+          -6.2682671546936035
+        ],
+        "correct": true
+      },
+      {
+        "subject": "management",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -3.7428131103515625,
+          -1.8678131103515625,
+          -0.9928130507469177,
+          -0.8678130507469177
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 0,
+        "pred": 0,
+        "scores": [
+          -0.15378323197364807,
+          -2.5287833213806152,
+          -3.2787833213806152,
+          -4.153783321380615
+        ],
+        "correct": true
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -2.9779958724975586,
+          -0.4779958724975586,
+          -2.1029958724975586,
+          -1.6029958724975586
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 1,
+        "pred": 2,
+        "scores": [
+          -2.4590187072753906,
+          -1.5840187072753906,
+          -1.3340187072753906,
+          -1.4590187072753906
+        ],
+        "correct": false
+      },
+      {
+        "subject": "management",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -5.4270501136779785,
+          -1.052049994468689,
+          -0.927049994468689,
+          -1.427049994468689
+        ],
+        "correct": false
+      },
+      {
+        "subject": "philosophy",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -1.3643529415130615,
+          -2.6143529415130615,
+          -0.9893530011177063,
+          -1.8643529415130615
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -2.727691173553467,
+          -1.1026911735534668,
+          -0.727691113948822,
+          -2.227691173553467
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -3.7780208587646484,
+          -1.1530207395553589,
+          -1.2780207395553589,
+          -1.1530207395553589
+        ],
+        "correct": false
+      },
+      {
+        "subject": "philosophy",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -4.887510299682617,
+          -0.5125102996826172,
+          -1.2625102996826172,
+          -2.387510299682617
+        ],
+        "correct": false
+      },
+      {
+        "subject": "management",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -5.953299045562744,
+          -0.07829908281564713,
+          -3.703299045562744,
+          -3.203299045562744
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -1.8966230154037476,
+          -0.5216230154037476,
+          -2.271623134613037,
+          -2.771623134613037
+        ],
+        "correct": false
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -2.363654136657715,
+          -2.738654136657715,
+          -0.6136542558670044,
+          -1.7386542558670044
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 0,
+        "pred": 3,
+        "scores": [
+          -5.53284215927124,
+          -4.28284215927124,
+          -4.78284215927124,
+          -0.03284193575382233
+        ],
+        "correct": false
+      },
+      {
+        "subject": "computer_security",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -5.6293416023254395,
+          -5.3793416023254395,
+          -2.2543416023254395,
+          -0.12934157252311707
+        ],
+        "correct": false
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -4.335033416748047,
+          -0.08503320813179016,
+          -2.9600331783294678,
+          -4.585033416748047
+        ],
+        "correct": true
+      },
+      {
+        "subject": "marketing",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -8.382360458374023,
+          -0.00736000994220376,
+          -8.319860458374023,
+          -8.757360458374023
+        ],
+        "correct": true
+      },
+      {
+        "subject": "computer_security",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -2.724510431289673,
+          -0.7245104908943176,
+          -1.0995104312896729,
+          -2.349510431289673
+        ],
+        "correct": false
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -8.75582218170166,
+          -8.06832218170166,
+          -0.005822602193802595,
+          -7.943322658538818
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -4.1120781898498535,
+          -2.0495781898498535,
+          -2.2370781898498535,
+          -0.6745782494544983
+        ],
+        "correct": false
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -1.9391908645629883,
+          -0.5641908049583435,
+          -1.5641908645629883,
+          -2.6891908645629883
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 1,
+        "pred": 0,
+        "scores": [
+          -1.2894519567489624,
+          -1.5394519567489624,
+          -1.4144519567489624,
+          -1.5394519567489624
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -5.052433013916016,
+          -5.802433013916016,
+          -0.05243298411369324,
+          -3.3024330139160156
+        ],
+        "correct": true
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 1,
+        "pred": 3,
+        "scores": [
+          -3.055243730545044,
+          -2.055243730545044,
+          -1.180243730545044,
+          -0.8052437901496887
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -2.050048828125,
+          -0.5500489473342896,
+          -2.300048828125,
+          -1.6750489473342896
+        ],
+        "correct": true
+      },
+      {
+        "subject": "marketing",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -1.9825916290283203,
+          -1.3575916290283203,
+          -0.7325916290283203,
+          -2.3575916290283203
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -2.5401854515075684,
+          -1.6651853322982788,
+          -0.9151853322982788,
+          -1.1651853322982788
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -7.239632606506348,
+          -1.6146326065063477,
+          -0.23963262140750885,
+          -6.114632606506348
+        ],
+        "correct": true
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -3.7490036487579346,
+          -2.6240036487579346,
+          -1.3740036487579346,
+          -0.4990036189556122
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 1,
+        "pred": 2,
+        "scores": [
+          -4.700882911682129,
+          -3.075882911682129,
+          -0.3258829116821289,
+          -1.700882911682129
+        ],
+        "correct": false
+      },
+      {
+        "subject": "marketing",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -2.905844211578369,
+          -1.7808442115783691,
+          -0.5308442115783691,
+          -1.7808442115783691
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -3.8429465293884277,
+          -1.2179464101791382,
+          -1.0929464101791382,
+          -1.7179464101791382
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -2.826904773712158,
+          -1.3269047737121582,
+          -0.951904833316803,
+          -1.5769047737121582
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -2.001909017562866,
+          -0.8769089579582214,
+          -1.8769090175628662,
+          -1.2519090175628662
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -1.82376229763031,
+          -0.6987622976303101,
+          -1.57376229763031,
+          -2.1987624168395996
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 1,
+        "pred": 2,
+        "scores": [
+          -2.0881972312927246,
+          -1.3381972312927246,
+          -0.5881972908973694,
+          -3.0881972312927246
+        ],
+        "correct": false
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -1.8027079105377197,
+          -1.5527079105377197,
+          -0.8027079105377197,
+          -1.9277079105377197
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -3.3772313594818115,
+          -1.6272313594818115,
+          -2.0022313594818115,
+          -0.5022313594818115
+        ],
+        "correct": true
+      },
+      {
+        "subject": "global_facts",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -2.4408247470855713,
+          -0.9408247470855713,
+          -1.1908247470855713,
+          -1.6908247470855713
+        ],
+        "correct": false
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -2.8816933631896973,
+          -1.7566933631896973,
+          -1.5066933631896973,
+          -0.6316933035850525
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -4.799009799957275,
+          -0.4240097403526306,
+          -2.5490097999572754,
+          -1.5490097999572754
+        ],
+        "correct": true
+      },
+      {
+        "subject": "marketing",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -7.760220527648926,
+          -5.760220527648926,
+          -0.010220571421086788,
+          -6.385220527648926
+        ],
+        "correct": true
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 0,
+        "pred": 3,
+        "scores": [
+          -1.2057851552963257,
+          -2.4557852745056152,
+          -1.8307851552963257,
+          -1.0807851552963257
+        ],
+        "correct": false
+      },
+      {
+        "subject": "global_facts",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -3.642653465270996,
+          -0.8926535844802856,
+          -1.0176535844802856,
+          -1.7676535844802856
+        ],
+        "correct": false
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -3.8759713172912598,
+          -1.2509713172912598,
+          -1.5009713172912598,
+          -1.2509713172912598
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -2.3141579627990723,
+          -0.6891578435897827,
+          -1.5641578435897827,
+          -1.9391578435897827
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -4.683585166931152,
+          -3.4335851669311523,
+          -1.6835850477218628,
+          -0.3085850477218628
+        ],
+        "correct": true
+      },
+      {
+        "subject": "global_facts",
+        "answer": 1,
+        "pred": 2,
+        "scores": [
+          -2.8910984992980957,
+          -1.1410984992980957,
+          -1.0160984992980957,
+          -1.8910984992980957
+        ],
+        "correct": false
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -2.1591193675994873,
+          -2.4091193675994873,
+          -0.6591193675994873,
+          -1.7841193675994873
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -3.578559637069702,
+          -1.4535596370697021,
+          -0.9535595774650574,
+          -1.2035596370697021
+        ],
+        "correct": false
+      },
+      {
+        "subject": "philosophy",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -3.343290090560913,
+          -1.843290090560913,
+          -0.3432900905609131,
+          -2.593290090560913
+        ],
+        "correct": false
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -3.2082595825195312,
+          -2.0832595825195312,
+          -0.4582594931125641,
+          -1.8332594633102417
+        ],
+        "correct": false
+      },
+      {
+        "subject": "computer_security",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -1.3161625862121582,
+          -0.816162645816803,
+          -1.6911625862121582,
+          -2.441162586212158
+        ],
+        "correct": true
+      },
+      {
+        "subject": "global_facts",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -3.2168004512786865,
+          -0.46680042147636414,
+          -1.7168004512786865,
+          -2.2168004512786865
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -6.559093952178955,
+          -2.684093952178955,
+          -1.0590938329696655,
+          -0.5590938329696655
+        ],
+        "correct": true
+      },
+      {
+        "subject": "management",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -8.627707481384277,
+          -6.877707481384277,
+          -7.877707481384277,
+          -0.002707627136260271
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -2.716059923171997,
+          -0.3410598933696747,
+          -1.841059923171997,
+          -3.091059923171997
+        ],
+        "correct": false
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -2.0897955894470215,
+          -1.214795708656311,
+          -1.214795708656311,
+          -1.339795708656311
+        ],
+        "correct": false
+      },
+      {
+        "subject": "management",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -3.804365873336792,
+          -0.429365873336792,
+          -1.679365873336792,
+          -2.179365873336792
+        ],
+        "correct": true
+      },
+      {
+        "subject": "computer_security",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -3.274747371673584,
+          -0.6497474908828735,
+          -1.2747474908828735,
+          -2.149747371673584
+        ],
+        "correct": false
+      },
+      {
+        "subject": "global_facts",
+        "answer": 2,
+        "pred": 0,
+        "scores": [
+          -0.2467993199825287,
+          -4.246799468994141,
+          -2.4967992305755615,
+          -2.4967992305755615
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -2.5170397758483887,
+          -2.1420397758483887,
+          -0.6420396566390991,
+          -1.5170396566390991
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -1.6867927312850952,
+          -1.1867927312850952,
+          -1.3117927312850952,
+          -1.8117927312850952
+        ],
+        "correct": false
+      },
+      {
+        "subject": "marketing",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -6.52188777923584,
+          -0.021887997165322304,
+          -4.52188777923584,
+          -6.77188777923584
+        ],
+        "correct": false
+      },
+      {
+        "subject": "management",
+        "answer": 0,
+        "pred": 3,
+        "scores": [
+          -2.2461113929748535,
+          -1.2461113929748535,
+          -1.7461113929748535,
+          -0.8711114525794983
+        ],
+        "correct": false
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -7.892702102661133,
+          -4.892702102661133,
+          -0.01770220324397087,
+          -6.017702102661133
+        ],
+        "correct": true
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -3.6587812900543213,
+          -2.2837812900543213,
+          -1.6587812900543213,
+          -0.4087812304496765
+        ],
+        "correct": true
+      },
+      {
+        "subject": "management",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -2.413414239883423,
+          -3.288414239883423,
+          -0.16341429948806763,
+          -4.413414478302002
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -3.4211196899414062,
+          -1.4211195707321167,
+          -1.0461195707321167,
+          -1.2961195707321167
+        ],
+        "correct": true
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -2.4206786155700684,
+          -0.9206786751747131,
+          -1.2956786155700684,
+          -1.6706786155700684
+        ],
+        "correct": false
+      },
+      {
+        "subject": "philosophy",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -0.9265584945678711,
+          -0.6765584945678711,
+          -3.301558494567871,
+          -3.426558494567871
+        ],
+        "correct": true
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -4.864593029022217,
+          -2.114593029022217,
+          -0.36459311842918396,
+          -1.8645931482315063
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -5.110532760620117,
+          -0.23553252220153809,
+          -3.110532522201538,
+          -1.985532522201538
+        ],
+        "correct": true
+      },
+      {
+        "subject": "marketing",
+        "answer": 0,
+        "pred": 0,
+        "scores": [
+          -0.02683744952082634,
+          -8.401837348937988,
+          -6.026837348937988,
+          -8.339337348937988
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 1,
+        "pred": 0,
+        "scores": [
+          -0.1160479485988617,
+          -2.8660478591918945,
+          -4.1160478591918945,
+          -3.7410478591918945
+        ],
+        "correct": false
+      },
+      {
+        "subject": "marketing",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -5.626883506774902,
+          -0.8768837451934814,
+          -0.8768837451934814,
+          -1.8768837451934814
+        ],
+        "correct": false
+      },
+      {
+        "subject": "global_facts",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -5.468147277832031,
+          -0.09314724802970886,
+          -2.7181472778320312,
+          -4.718147277832031
+        ],
+        "correct": false
+      },
+      {
+        "subject": "global_facts",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -2.9829306602478027,
+          -1.1079306602478027,
+          -0.8579307198524475,
+          -1.8579306602478027
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 0,
+        "pred": 3,
+        "scores": [
+          -3.234395980834961,
+          -2.859395980834961,
+          -2.109395980834961,
+          -0.35939592123031616
+        ],
+        "correct": false
+      },
+      {
+        "subject": "global_facts",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -3.499657154083252,
+          -0.999657154083252,
+          -1.249657154083252,
+          -1.249657154083252
+        ],
+        "correct": false
+      },
+      {
+        "subject": "computer_security",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -2.1870319843292236,
+          -0.6870319843292236,
+          -1.5620319843292236,
+          -2.0620319843292236
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -5.3259663581848145,
+          -3.5759663581848145,
+          -0.5759662985801697,
+          -0.9509662985801697
+        ],
+        "correct": false
+      },
+      {
+        "subject": "computer_security",
+        "answer": 0,
+        "pred": 0,
+        "scores": [
+          -0.3805750906467438,
+          -1.3805750608444214,
+          -4.255575180053711,
+          -5.130575180053711
+        ],
+        "correct": true
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -3.0303802490234375,
+          -1.1553802490234375,
+          -1.2803802490234375,
+          -1.6553802490234375
+        ],
+        "correct": false
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -3.3797779083251953,
+          -1.3797780275344849,
+          -1.2547780275344849,
+          -1.7547780275344849
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -1.900456428527832,
+          -1.900456428527832,
+          -0.6504563689231873,
+          -1.775456428527832
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -1.642673373222351,
+          -0.7676733732223511,
+          -1.517673373222351,
+          -2.2676734924316406
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -7.310394287109375,
+          -0.3103940784931183,
+          -1.810394048690796,
+          -2.310394048690796
+        ],
+        "correct": true
+      },
+      {
+        "subject": "philosophy",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -6.546065330505371,
+          -4.671065330505371,
+          -3.546065330505371,
+          -0.04606537148356438
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 2,
+        "pred": 0,
+        "scores": [
+          -0.661787211894989,
+          -2.661787271499634,
+          -1.4117872714996338,
+          -1.9117872714996338
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -4.496495723724365,
+          -3.2464957237243652,
+          -1.1214957237243652,
+          -0.49649566411972046
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -1.9199388027191162,
+          -1.0449388027191162,
+          -1.2949388027191162,
+          -1.5449388027191162
+        ],
+        "correct": false
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -3.8994693756103516,
+          -0.899469256401062,
+          -0.774469256401062,
+          -2.3994693756103516
+        ],
+        "correct": true
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -2.8634819984436035,
+          -1.363481879234314,
+          -1.363481879234314,
+          -1.113481879234314
+        ],
+        "correct": true
+      },
+      {
+        "subject": "management",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -5.808918476104736,
+          -4.808918476104736,
+          -3.5589184761047363,
+          -0.058918558061122894
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -6.424225807189941,
+          -4.674225807189941,
+          -4.174225807189941,
+          -0.04922587424516678
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -2.3114256858825684,
+          -1.5614256858825684,
+          -1.4364256858825684,
+          -0.9364256858825684
+        ],
+        "correct": false
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -3.9594953060150146,
+          -0.7094953656196594,
+          -1.3344953060150146,
+          -1.7094953060150146
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 0,
+        "pred": 0,
+        "scores": [
+          -0.8724528551101685,
+          -0.8724528551101685,
+          -2.122452735900879,
+          -3.372452735900879
+        ],
+        "correct": true
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -2.9338200092315674,
+          -0.9338200688362122,
+          -1.3088200092315674,
+          -1.4338200092315674
+        ],
+        "correct": false
+      },
+      {
+        "subject": "marketing",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -3.9507734775543213,
+          -1.9507735967636108,
+          -0.20077356696128845,
+          -4.5757737159729
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 1,
+        "pred": 3,
+        "scores": [
+          -3.516324520111084,
+          -2.016324520111084,
+          -2.016324520111084,
+          -1.7663244009017944
+        ],
+        "correct": false
+      },
+      {
+        "subject": "computer_security",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -2.475268840789795,
+          -0.7252688407897949,
+          -2.475268840789795,
+          -1.100268840789795
+        ],
+        "correct": false
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -3.707663059234619,
+          -1.9576630592346191,
+          -1.8326630592346191,
+          -1.3326630592346191
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -3.6867523193359375,
+          -1.1867523193359375,
+          -1.3117523193359375,
+          -1.4367523193359375
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -1.5450555086135864,
+          -1.0450555086135864,
+          -1.1700555086135864,
+          -2.170055389404297
+        ],
+        "correct": false
+      },
+      {
+        "subject": "philosophy",
+        "answer": 1,
+        "pred": 2,
+        "scores": [
+          -2.76596736907959,
+          -1.5159674882888794,
+          -0.5159674882888794,
+          -2.39096736907959
+        ],
+        "correct": false
+      },
+      {
+        "subject": "global_facts",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -3.7151293754577637,
+          -0.3401292562484741,
+          -2.2151293754577637,
+          -1.9651292562484741
+        ],
+        "correct": true
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -7.962243556976318,
+          -5.274743556976318,
+          -4.149743556976318,
+          -0.02474352717399597
+        ],
+        "correct": false
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -2.725888729095459,
+          -2.225888729095459,
+          -1.6008888483047485,
+          -0.6008888483047485
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -7.416932106018066,
+          -0.041931990534067154,
+          -3.4169321060180664,
+          -5.166932106018066
+        ],
+        "correct": true
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 1,
+        "pred": 2,
+        "scores": [
+          -1.8117868900299072,
+          -2.1867868900299072,
+          -1.0617868900299072,
+          -1.1867868900299072
+        ],
+        "correct": false
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -2.3892688751220703,
+          -1.5142689943313599,
+          -1.3892689943313599,
+          -1.1392689943313599
+        ],
+        "correct": true
+      },
+      {
+        "subject": "marketing",
+        "answer": 1,
+        "pred": 0,
+        "scores": [
+          -0.6267540454864502,
+          -1.2517540454864502,
+          -2.75175404548645,
+          -3.00175404548645
+        ],
+        "correct": false
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -3.014482259750366,
+          -1.8894822597503662,
+          -0.2644822597503662,
+          -3.764482259750366
+        ],
+        "correct": false
+      },
+      {
+        "subject": "philosophy",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -5.020599365234375,
+          -1.7705994844436646,
+          -2.020599365234375,
+          -0.39559945464134216
+        ],
+        "correct": false
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -2.7570481300354004,
+          -2.3820481300354004,
+          -1.00704824924469,
+          -1.00704824924469
+        ],
+        "correct": true
+      },
+      {
+        "subject": "professional_law",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -2.1314241886138916,
+          -1.2564241886138916,
+          -0.8814242482185364,
+          -1.8814241886138916
+        ],
+        "correct": false
+      },
+      {
+        "subject": "management",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -1.6348676681518555,
+          -0.7598676681518555,
+          -1.6348676681518555,
+          -2.1348676681518555
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -7.395207405090332,
+          -4.645207405090332,
+          -0.020207369700074196,
+          -5.145207405090332
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -3.137235641479492,
+          -1.0122356414794922,
+          -1.1372356414794922,
+          -1.3872356414794922
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 2,
+        "pred": 0,
+        "scores": [
+          -1.2783945798873901,
+          -1.2783945798873901,
+          -1.6533945798873901,
+          -1.5283945798873901
+        ],
+        "correct": false
+      },
+      {
+        "subject": "management",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -6.77145528793335,
+          -5.77145528793335,
+          -0.02145521342754364,
+          -5.64645528793335
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -3.0153799057006836,
+          -1.7653800249099731,
+          -1.1403800249099731,
+          -0.8903800249099731
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -3.522791624069214,
+          -1.6477916240692139,
+          -1.2727916240692139,
+          -0.8977916836738586
+        ],
+        "correct": true
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -2.4231505393981934,
+          -2.0481505393981934,
+          -1.0481505393981934,
+          -0.9231505990028381
+        ],
+        "correct": true
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -4.74077033996582,
+          -0.24077044427394867,
+          -1.8657704591751099,
+          -3.1157703399658203
+        ],
+        "correct": false
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -5.794812202453613,
+          -0.044812437146902084,
+          -4.294812202453613,
+          -3.9198124408721924
+        ],
+        "correct": false
+      },
+      {
+        "subject": "computer_security",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -2.803072690963745,
+          -0.42807260155677795,
+          -1.6780725717544556,
+          -2.928072690963745
+        ],
+        "correct": false
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 1,
+        "pred": 2,
+        "scores": [
+          -2.584529161453247,
+          -1.334529161453247,
+          -0.9595291018486023,
+          -1.459529161453247
+        ],
+        "correct": false
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -3.110381603240967,
+          -1.7353816032409668,
+          -0.7353816628456116,
+          -1.3603816032409668
+        ],
+        "correct": false
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -1.271402359008789,
+          -0.5214023590087891,
+          -2.896402359008789,
+          -2.896402359008789
+        ],
+        "correct": false
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 1,
+        "pred": 2,
+        "scores": [
+          -2.8034472465515137,
+          -1.5534473657608032,
+          -1.0534473657608032,
+          -1.4284473657608032
+        ],
+        "correct": false
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 1,
+        "pred": 2,
+        "scores": [
+          -4.502274513244629,
+          -2.627274513244629,
+          -0.12727458775043488,
+          -4.252274513244629
+        ],
+        "correct": false
+      },
+      {
+        "subject": "philosophy",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -8.193639755249023,
+          -6.756140232086182,
+          -6.006140232086182,
+          -0.006140177603811026
+        ],
+        "correct": false
+      },
+      {
+        "subject": "philosophy",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -5.57199764251709,
+          -3.19699764251709,
+          -0.07199762016534805,
+          -4.44699764251709
+        ],
+        "correct": false
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -2.675292730331421,
+          -0.3002926707267761,
+          -2.300292730331421,
+          -3.300292730331421
+        ],
+        "correct": true
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 1,
+        "pred": 3,
+        "scores": [
+          -3.8167295455932617,
+          -1.0667296648025513,
+          -2.9417295455932617,
+          -0.5667296648025513
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -1.6529662609100342,
+          -0.27796632051467896,
+          -4.777966499328613,
+          -3.777966260910034
+        ],
+        "correct": false
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -2.0903687477111816,
+          -1.8403688669204712,
+          -0.5903688669204712,
+          -2.2153687477111816
+        ],
+        "correct": false
+      },
+      {
+        "subject": "computer_security",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -1.148823618888855,
+          -1.523823618888855,
+          -0.898823618888855,
+          -3.1488237380981445
+        ],
+        "correct": false
+      },
+      {
+        "subject": "computer_security",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -2.1273372173309326,
+          -3.5023372173309326,
+          -0.25233712792396545,
+          -3.5023372173309326
+        ],
+        "correct": true
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -3.612598419189453,
+          -2.612598419189453,
+          -1.4875982999801636,
+          -0.4875982999801636
+        ],
+        "correct": true
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -4.875500679016113,
+          -0.8755004405975342,
+          -1.0005004405975342,
+          -1.7505004405975342
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -3.404285430908203,
+          -1.7792855501174927,
+          -1.6542855501174927,
+          -1.1542855501174927
+        ],
+        "correct": false
+      },
+      {
+        "subject": "global_facts",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -3.789846658706665,
+          -0.539846658706665,
+          -1.664846658706665,
+          -1.664846658706665
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -3.9284892082214355,
+          -3.4284892082214355,
+          -1.6784892082214355,
+          -0.30348917841911316
+        ],
+        "correct": true
+      },
+      {
+        "subject": "management",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -4.779796123504639,
+          -5.029796123504639,
+          -5.529796123504639,
+          -0.02979600802063942
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -2.035080909729004,
+          -1.285080909729004,
+          -1.285080909729004,
+          -1.535080909729004
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -2.7661705017089844,
+          -2.2661705017089844,
+          -0.26617056131362915,
+          -3.1411705017089844
+        ],
+        "correct": true
+      },
+      {
+        "subject": "marketing",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -1.1816855669021606,
+          -1.4316855669021606,
+          -1.0566855669021606,
+          -2.681685447692871
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -2.1011929512023926,
+          -0.7261928915977478,
+          -1.3511929512023926,
+          -2.2261929512023926
+        ],
+        "correct": false
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -4.5561442375183105,
+          -0.5561443567276001,
+          -1.4311443567276,
+          -1.9311443567276
+        ],
+        "correct": true
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -2.0643224716186523,
+          -1.4393223524093628,
+          -1.5643223524093628,
+          -1.5643223524093628
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -4.235574722290039,
+          -0.8605747222900391,
+          -0.8605747222900391,
+          -2.110574722290039
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -1.558941125869751,
+          -2.183941125869751,
+          -0.683941125869751,
+          -2.058941125869751
+        ],
+        "correct": true
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -3.0655667781829834,
+          -1.9405667781829834,
+          -1.0655667781829834,
+          -1.1905667781829834
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -2.305065870285034,
+          -0.8050658702850342,
+          -1.3050658702850342,
+          -1.8050658702850342
+        ],
+        "correct": false
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -3.9505434036254883,
+          -2.5755434036254883,
+          -1.7005434036254883,
+          -0.45054346323013306
+        ],
+        "correct": false
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -3.600513219833374,
+          -0.22551319003105164,
+          -2.725513219833374,
+          -2.350513219833374
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 0,
+        "pred": 1,
+        "scores": [
+          -2.571707010269165,
+          -0.3217070400714874,
+          -2.571707010269165,
+          -2.321707010269165
+        ],
+        "correct": false
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 1,
+        "pred": 2,
+        "scores": [
+          -4.069486141204834,
+          -0.819486141204834,
+          -0.694486141204834,
+          -3.569486141204834
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -5.667105674743652,
+          -3.7921054363250732,
+          -4.292105674743652,
+          -0.042105503380298615
+        ],
+        "correct": false
+      },
+      {
+        "subject": "philosophy",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -3.532968044281006,
+          -0.5329680442810059,
+          -1.1579680442810059,
+          -2.782968044281006
+        ],
+        "correct": false
+      },
+      {
+        "subject": "elementary_mathematics",
+        "answer": 0,
+        "pred": 2,
+        "scores": [
+          -3.276383876800537,
+          -1.4013837575912476,
+          -1.0263837575912476,
+          -1.6513837575912476
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -6.703499794006348,
+          -0.14099957048892975,
+          -2.1409995555877686,
+          -6.015999794006348
+        ],
+        "correct": true
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -9.204078674316406,
+          -0.016578298062086105,
+          -4.516578197479248,
+          -5.516578197479248
+        ],
+        "correct": true
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -10.438314437866211,
+          -8.250814437866211,
+          -9.063314437866211,
+          -0.0008143446175381541
+        ],
+        "correct": true
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -3.718435049057007,
+          -0.4684349596500397,
+          -2.093435049057007,
+          -1.8434349298477173
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 3,
+        "pred": 2,
+        "scores": [
+          -4.89028263092041,
+          -2.640282392501831,
+          -0.39028245210647583,
+          -1.515282392501831
+        ],
+        "correct": false
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 1,
+        "pred": 0,
+        "scores": [
+          -0.25783878564834595,
+          -3.382838726043701,
+          -2.507838726043701,
+          -2.507838726043701
+        ],
+        "correct": false
+      },
+      {
+        "subject": "computer_security",
+        "answer": 1,
+        "pred": 2,
+        "scores": [
+          -1.7815449237823486,
+          -1.7815449237823486,
+          -0.9065448641777039,
+          -1.4065449237823486
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -3.617875099182129,
+          -1.4928752183914185,
+          -0.6178752183914185,
+          -1.7428752183914185
+        ],
+        "correct": true
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -4.406679153442383,
+          -0.6566793918609619,
+          -0.9066793918609619,
+          -2.906679391860962
+        ],
+        "correct": true
+      },
+      {
+        "subject": "global_facts",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -3.7447614669799805,
+          -1.11976158618927,
+          -1.49476158618927,
+          -0.99476158618927
+        ],
+        "correct": true
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -1.7850909233093262,
+          -1.2850909233093262,
+          -0.7850909233093262,
+          -2.535090923309326
+        ],
+        "correct": true
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -3.266298770904541,
+          -1.516298770904541,
+          -1.141298770904541,
+          -1.266298770904541
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_chemistry",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -2.228494644165039,
+          -1.603494644165039,
+          -1.978494644165039,
+          -0.6034945845603943
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_mathematics",
+        "answer": 2,
+        "pred": 3,
+        "scores": [
+          -2.9659650325775146,
+          -1.5909650325775146,
+          -1.7159650325775146,
+          -0.7159650325775146
+        ],
+        "correct": false
+      },
+      {
+        "subject": "marketing",
+        "answer": 3,
+        "pred": 3,
+        "scores": [
+          -7.159700393676758,
+          -4.284700393676758,
+          -4.534700393676758,
+          -0.03470035269856453
+        ],
+        "correct": true
+      },
+      {
+        "subject": "abstract_algebra",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -1.7092217206954956,
+          -2.459221839904785,
+          -0.7092217206954956,
+          -1.8342217206954956
+        ],
+        "correct": true
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -3.8779447078704834,
+          -0.2529446482658386,
+          -2.3779447078704834,
+          -2.3779447078704834
+        ],
+        "correct": false
+      },
+      {
+        "subject": "professional_law",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -3.898484230041504,
+          -0.39848417043685913,
+          -1.773484230041504,
+          -2.398484230041504
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_physics",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -2.2002005577087402,
+          -0.950200617313385,
+          -1.3252005577087402,
+          -1.5752005577087402
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -3.6801207065582275,
+          -0.055120598524808884,
+          -4.180120468139648,
+          -4.805120468139648
+        ],
+        "correct": true
+      },
+      {
+        "subject": "logical_fallacies",
+        "answer": 3,
+        "pred": 1,
+        "scores": [
+          -6.172482490539551,
+          -0.04748227819800377,
+          -4.422482490539551,
+          -3.6724822521209717
+        ],
+        "correct": false
+      },
+      {
+        "subject": "miscellaneous",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -4.102503299713135,
+          -0.6025034189224243,
+          -1.2275034189224243,
+          -2.1025032997131348
+        ],
+        "correct": true
+      },
+      {
+        "subject": "college_mathematics",
+        "answer": 1,
+        "pred": 0,
+        "scores": [
+          -1.305777668952942,
+          -1.680777668952942,
+          -1.430777668952942,
+          -1.805777668952942
+        ],
+        "correct": false
+      },
+      {
+        "subject": "global_facts",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -2.534122943878174,
+          -0.659122884273529,
+          -1.4091229438781738,
+          -2.034122943878174
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -2.9950079917907715,
+          -0.6200079321861267,
+          -1.6200079917907715,
+          -1.6200079917907715
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_biology",
+        "answer": 1,
+        "pred": 1,
+        "scores": [
+          -9.004546165466309,
+          -0.004545831121504307,
+          -7.12954568862915,
+          -6.12954568862915
+        ],
+        "correct": true
+      },
+      {
+        "subject": "high_school_computer_science",
+        "answer": 1,
+        "pred": 3,
+        "scores": [
+          -3.8981666564941406,
+          -1.1481667757034302,
+          -1.7731667757034302,
+          -0.8981667757034302
+        ],
+        "correct": false
+      },
+      {
+        "subject": "machine_learning",
+        "answer": 2,
+        "pred": 1,
+        "scores": [
+          -3.502554178237915,
+          -0.877554178237915,
+          -1.252554178237915,
+          -1.502554178237915
+        ],
+        "correct": false
+      },
+      {
+        "subject": "high_school_world_history",
+        "answer": 2,
+        "pred": 2,
+        "scores": [
+          -1.6856722831726074,
+          -2.4356722831726074,
+          -0.43567225337028503,
+          -3.8106722831726074
+        ],
+        "correct": true
+      }
+    ],
+    "wall_s": 16.484977960586548
+  }
+}
