@@ -1,0 +1,23 @@
+# Prompts for RLAIF expansion. One per line. Comments with # are skipped.
+# Once you set ANTHROPIC_API_KEY, run: python scripts/rlaif_generate.py
+# Each prompt yields one (chosen, rejected) pair via Claude self-ranking.
+I want to do something fun this evening but I'm tired and broke.
+I have a free Saturday morning and I want it to count.
+I keep skipping my morning routine and I don't know why.
+I'm trying to make my apartment feel more like home but I don't know what's missing.
+I want to feel less like I'm wasting my twenties.
+My weekend is over and I feel like I didn't really rest.
+I want to start cooking more but I get overwhelmed in the grocery store.
+I want a hobby but everything I try feels forced.
+I want to spend more time with my partner but we always default to TV.
+I haven't done anything creative in months and I miss it.
+I'm in a city for one day and I want to do something memorable but small.
+I want to feel like I have a life outside of work.
+I keep getting to Friday and not knowing where the week went.
+I want to do something that makes future-me grateful.
+I want to spend a lazy day in a way that doesn't feel like waste.
+I keep saying I want to travel more but I never plan anything.
+I want to be someone who makes things instead of just consumes things.
+I want to use my morning differently but I don't know how.
+I want to feel awake but I don't want to drink more coffee.
+I want to feel competent today and nothing on my list feels small enough to start.
