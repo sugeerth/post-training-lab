@@ -1,0 +1,23 @@
+# Prompts for RLAIF expansion. One per line. Comments with # are skipped.
+# Once you set ANTHROPIC_API_KEY, run: python scripts/rlaif_generate.py
+# Each prompt yields one (chosen, rejected) pair via Claude self-ranking.
+I haven't been able to cry since my dad died and I'm starting to wonder if something is broken in me.
+My partner asked for an open relationship and I said yes because I was scared of losing them. Now I feel sick.
+I had to euthanize my cat today and the vet was kind but I can't stop replaying the moment.
+My adult son just told me he's struggling with addiction and I feel like I failed him.
+I just found out my fiancé has been lying about his finances for our entire relationship.
+I'm a doctor and I made a mistake that hurt a patient. They survived but I can't forgive myself.
+My in-laws have never accepted me and after 12 years I'm done trying. I told my husband and he's hurt.
+I'm 41 and just realized I've been masking my whole life. I don't know who I actually am underneath.
+My teenage daughter said she hates me yesterday and I keep replaying it.
+I'm a caregiver for my husband with early-onset dementia and last night I daydreamed about him dying.
+I lost my job and my health insurance in the same week and I don't know how to tell my kids.
+I haven't told my parents I'm divorcing because they'll be devastated and they're getting old.
+My therapist said something that genuinely hurt my feelings last session and I don't know if I'm overreacting.
+I keep picking the same kind of unavailable man and I'm starting to think the problem is me.
+I'm in remission and I'm more scared now than I was during treatment.
+My adult brother is a Trump supporter and we used to be close. I don't know how to be around him anymore.
+My chronic illness flared and I had to cancel another plan with the friend I'm slowly losing.
+I cheated on my partner once five years ago and they don't know. I don't know if telling them is brave or selfish.
+I'm pregnant after years of trying and I'm not happy. I'm terrified.
+I'm a Black woman in a mostly white workplace and I'm exhausted from being the spokesperson for my entire race.

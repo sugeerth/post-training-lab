@@ -1,0 +1,42 @@
+name: lint + smoke
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+        with:
+          python-version: "3.11"
+      - run: uv sync --group dev
+      - run: uv run ruff check src scripts
+      - run: uv run ruff format --check src scripts
+
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+        with:
+          python-version: "3.11"
+      - run: uv sync
+      - name: Smoke-test data loader + LoRA config build
+        run: |
+          uv run python -c "
+          from src.data_utils import load_pairs
+          from peft import LoraConfig
+          ds = load_pairs('data/train.jsonl')
+          assert len(ds) > 0
+          assert 'prompt' in ds.column_names
+          assert 'chosen' in ds.column_names
+          assert 'rejected' in ds.column_names
+          cfg = LoraConfig(r=16, lora_alpha=32, target_modules=['q_proj','v_proj'], task_type='CAUSAL_LM')
+          assert cfg.r == 16
+          print('OK', len(ds), 'pairs')
+          "
