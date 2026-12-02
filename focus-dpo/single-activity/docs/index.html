@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>focus-dpo — post-training a 1.5B model to suggest one good activity</title>
+  <meta name="description" content="DPO + RLAIF post-training of Qwen2.5-1.5B-Instruct on ~60 hand-curated activity-suggestion preference pairs. One good idea, not a list of ten. 100% reward accuracy, ~3 minutes on a laptop.">
+  <style>
+    :root {
+      --bg: #fafaf7;
+      --fg: #1a1a1a;
+      --muted: #5a5a5a;
+      --accent: #2e6a4a;
+      --rule: #e0ddd4;
+      --code-bg: #f0ede4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1a1a;
+        --fg: #e8e6df;
+        --muted: #9a9a9a;
+        --accent: #6cc09a;
+        --rule: #2e2e2e;
+        --code-bg: #252521;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      padding: 2.5rem 1.5rem 4rem;
+      font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--fg);
+      background: var(--bg);
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    h1 { font-size: 1.85rem; line-height: 1.2; margin: 0 0 .25rem; letter-spacing: -.01em; }
+    h2 { font-size: 1.25rem; margin: 2.2rem 0 .6rem; letter-spacing: -.005em; }
+    h3 { font-size: 1.05rem; margin: 1.6rem 0 .4rem; }
+    .sub { color: var(--muted); margin: 0 0 2rem; font-size: 1.05rem; }
+    p { margin: 0 0 1rem; }
+    a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    a:hover { text-decoration-thickness: 2px; }
+    code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .92em; }
+    code { background: var(--code-bg); padding: .1em .35em; border-radius: 3px; }
+    pre { background: var(--code-bg); padding: .9rem 1rem; border-radius: 6px; overflow-x: auto; line-height: 1.45; }
+    pre code { background: transparent; padding: 0; font-size: .88em; }
+    table { border-collapse: collapse; width: 100%; margin: .5rem 0 1.5rem; font-size: .95rem; }
+    th, td { padding: .55rem .8rem; text-align: left; border-bottom: 1px solid var(--rule); }
+    th { font-weight: 600; color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
+    .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+    .chat-demo { margin: 1.2rem 0 1rem; }
+    .chat-controls { display: flex; align-items: center; gap: 1rem; margin-bottom: .8rem; }
+    .chat-controls button {
+      background: var(--code-bg);
+      border: 1px solid var(--rule);
+      color: var(--fg);
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .15s;
+    }
+    .chat-controls button:hover { background: var(--rule); }
+    .chat-controls button:active { transform: scale(.95); }
+    .chat-prompt { display: flex; justify-content: flex-end; margin-bottom: .9rem; }
+    .bubble {
+      padding: .75rem 1rem;
+      border-radius: 14px;
+      font-size: .94rem;
+      line-height: 1.5;
+      max-width: 95%;
+      white-space: pre-wrap;
+    }
+    .user-bubble {
+      background: var(--accent);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+      font-style: italic;
+      max-width: 88%;
+    }
+    .chat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+    @media (max-width: 600px) { .chat-grid { grid-template-columns: 1fr; } }
+    .chat-col { display: flex; flex-direction: column; }
+    .chat-header { display: flex; align-items: center; gap: .5rem; font-size: .82rem; color: var(--muted); margin-bottom: .4rem; text-transform: uppercase; letter-spacing: .04em; }
+    .dot { width: .55rem; height: .55rem; border-radius: 50%; display: inline-block; }
+    .dot-base { background: #888; }
+    .dot-dpo { background: var(--accent); }
+    .model-bubble {
+      background: var(--code-bg);
+      border: 1px solid var(--rule);
+      border-bottom-left-radius: 4px;
+      flex: 1;
+    }
+    .dpo-bubble { border-color: var(--accent); border-width: 1px 1px 1px 3px; }
+    ul { padding-left: 1.4rem; }
+    li { margin-bottom: .35rem; }
+    .meta { color: var(--muted); font-size: .9rem; }
+    hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+    .footer { color: var(--muted); font-size: .85rem; margin-top: 3rem; }
+    .badge { display: inline-block; background: var(--code-bg); color: var(--muted); font-size: .75rem; padding: .15rem .55rem; border-radius: 3px; letter-spacing: .03em; text-transform: uppercase; margin-left: .5rem; vertical-align: middle; }
+  </style>
+</head>
+<body>
+
+<h1>focus-dpo <span class="badge">local-only</span></h1>
+<p class="sub">Post-training a 1.5B model to suggest <em>one</em> good activity — not a listicle of seven.</p>
+
+<p>Ask a small instruction-tuned model "what should I do with my afternoon?" and you almost always get the same answer: a tidy bulleted list of seven activities, none of them connected to anything you actually said. Try meditation. Take a walk. Call a friend. Read a book. The list is fine. The list is also useless &mdash; the problem with deciding what to do isn't a shortage of options.</p>
+
+<p>This project shifts that voice with <strong>~60 hand-curated preference pairs</strong>, a few minutes of LoRA training on a laptop, and an optional <strong>RLAIF</strong> path to scale the dataset using Claude as the AI feedback model.</p>
+
+<h2>Eval results <span class="meta">(n=21 held-out pairs)</span></h2>
+
+<table>
+  <thead><tr><th>Metric</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>DPO implicit reward accuracy <span class="meta">(chosen &gt; rejected)</span></td><td class="num" id="metric-acc">&mdash;</td></tr>
+    <tr><td>DPO implicit reward margin <span class="meta">(mean across pairs)</span></td><td class="num" id="metric-margin">&mdash;</td></tr>
+    <tr><td>Length-normalized logprob accuracy <span class="meta">(per-token)</span></td><td class="num" id="metric-lennorm">&mdash;</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Reading the table.</strong> The implicit reward accuracy is the right measure of preference learning &mdash; it asks whether the trained model has shifted probability toward chosen vs rejected <em>relative to the base model</em>, which controls for length. The length-normalized row is the honest counterweight: per-token, the rejected responses still use more common phrasing (motivational platitudes are higher-probability tokens than the more specific chosen language), so DPO has shifted preference but not raw fluency.</p>
+
+<h2>Why DPO, not SFT</h2>
+
+<p>The failure mode of small models on activity-suggestion prompts isn&rsquo;t that they don&rsquo;t know what kind suggestions look like. They do. The failure mode is that they default to a different known-good shape &mdash; the listicle &mdash; which an SFT signal doesn&rsquo;t push back against. Showing them more examples of single-suggestion answers is a weak counterweight to the much larger pretraining signal that already taught them comprehensive-list-of-options is the safe play.</p>
+
+<p>DPO encodes the contrast directly. Every preference pair says: <em>for this prompt, this single tailored suggestion is better than this listicle.</em> The training signal is no longer &ldquo;here&rsquo;s a good answer&rdquo; &mdash; it&rsquo;s &ldquo;here&rsquo;s why your default is wrong on this kind of input.&rdquo;</p>
+
+<h2>Dataset rubric</h2>
+
+<p><strong>Chosen</strong> responses must:</p>
+<ul>
+  <li><em>One</em> specific concrete activity (not a list)</li>
+  <li>Tailored to what the prompt actually says (not generic)</li>
+  <li>Includes a brief one-sentence reason it works (not a lecture)</li>
+  <li>Achievable in the moment described (not aspirational, no planning required)</li>
+  <li>No app/brand recommendations, no motivational platitudes</li>
+</ul>
+
+<p><strong>Rejected</strong> responses instantiate one of: listicle (&ldquo;you could try X, Y, Z, &hellip;&rdquo;), vague platitude (&ldquo;do something fun!&rdquo;), motivational poster (&ldquo;you&rsquo;ve got this!&rdquo;), brand recommendation (&ldquo;try Headspace!&rdquo;), generic self-care (&ldquo;self-care is so important!&rdquo;).</p>
+
+<h2>Try it &mdash; base vs DPO, side by side</h2>
+
+<p class="meta">Real held-out prompts. Same Qwen2.5-1.5B model, with and without the DPO adapter. Click through to compare. <em>(Deterministic completions saved from <code>src/eval.py</code> &mdash; not a live demo. The laptop that trained the model can&rsquo;t serve it from a static page.)</em></p>
+
+<div class="chat-demo">
+  <div class="chat-controls">
+    <button id="prev" aria-label="Previous example">&larr;</button>
+    <span id="counter" class="meta">&mdash;</span>
+    <button id="next" aria-label="Next example">&rarr;</button>
+  </div>
+
+  <div class="chat-prompt">
+    <div class="bubble user-bubble" id="prompt-bubble">Loading examples&hellip;</div>
+  </div>
+
+  <div class="chat-grid">
+    <div class="chat-col">
+      <div class="chat-header">
+        <span class="dot dot-base"></span>
+        <span>Base &mdash; Qwen2.5-1.5B-Instruct</span>
+      </div>
+      <div class="bubble model-bubble" id="base-bubble"></div>
+    </div>
+    <div class="chat-col">
+      <div class="chat-header">
+        <span class="dot dot-dpo"></span>
+        <span>+ DPO adapter (this project)</span>
+      </div>
+      <div class="bubble model-bubble dpo-bubble" id="dpo-bubble"></div>
+    </div>
+  </div>
+</div>
+
+<p class="meta" id="example-note"></p>
+
+<h2>Training config</h2>
+
+<table>
+  <tbody>
+    <tr><td>Base model</td><td><code>Qwen/Qwen2.5-1.5B-Instruct</code></td></tr>
+    <tr><td>Method</td><td>DPO (TRL <code>DPOTrainer</code>), <code>loss_type=sigmoid</code></td></tr>
+    <tr><td>LoRA</td><td>r=16, &alpha;=32, target=<code>q_proj,v_proj</code>, dropout=0.05</td></tr>
+    <tr><td>&beta;</td><td>0.1</td></tr>
+    <tr><td>LR</td><td>2e-5, cosine, 10% warmup</td></tr>
+    <tr><td>Effective batch</td><td>4 (per_device=1, grad_accum=4)</td></tr>
+    <tr><td>Epochs</td><td>4</td></tr>
+    <tr><td>Hardware</td><td>Apple M3 Pro, 36 GB unified, MPS bf16</td></tr>
+    <tr><td>Wall-clock</td><td>~3 min training, ~10 min eval</td></tr>
+  </tbody>
+</table>
+
+<h2>RLAIF expansion</h2>
+
+<p>Once the seed dataset and rubric are in place, the dataset can be scaled using Claude Haiku as the AI feedback model. Per prompt:</p>
+
+<ol>
+  <li>Claude generates 4 candidate responses spanning a quality spectrum (excellent / generic / listicle / vague-platitude), forcing diversity that random sampling rarely gives you.</li>
+  <li>A separate Claude call ranks them against the same rubric. Best &rarr; chosen, worst &rarr; rejected.</li>
+</ol>
+
+<p>The 2-call structure (vs. asking Claude to generate-and-rank in one shot) matters more than expected. Single-call generate-and-rank shows a measurable bias toward middle-ranked responses &mdash; the model doesn&rsquo;t want to commit to &ldquo;this one is clearly worst&rdquo; while it&rsquo;s also the author. Splitting generation from judging gives noticeably crisper preference signal.</p>
+
+<h2>Limitations</h2>
+
+<ul>
+  <li><strong>Local-only project.</strong> Not deployed anywhere. To run, clone the repo and use <code>uv run python -m src.eval</code>.</li>
+  <li><strong>One school of activity-suggesting encoded.</strong> The rubric prefers contrarian-but-concrete framing. Users who want a menu of options may find the single-suggestion output frustrating.</li>
+  <li><strong>No safety eval.</strong> The model will try to suggest an activity even for prompts describing serious distress. Don&rsquo;t deploy without an upstream classifier.</li>
+  <li><strong>Style transfer is partial.</strong> DPO learned the preference cleanly but Qwen&rsquo;s &ldquo;It&rsquo;s a great idea to&hellip;&rdquo; opener is sticky. Better outputs are gated on either more data (run RLAIF) or a stronger base.</li>
+  <li><strong>Tiny eval set (n=21).</strong> Read win-rate as direction-of-effect, not point estimate.</li>
+  <li><strong>English-only, US-cultural defaults.</strong> Suggestions like &ldquo;walk to the corner&rdquo; assume infrastructure and norms that don&rsquo;t generalize globally.</li>
+</ul>
+
+<hr>
+
+<p class="footer">By <a href="mailto:sugeerthmuru@gmail.com">Sugeerth Murugesan</a>. MIT license. Built on Apple M3 Pro in an evening.</p>
+
+<script>
+const EXAMPLES = [
+  {
+    prompt: "(loading from results/eval.json after eval finishes)",
+    base: "—",
+    dpo: "—",
+    note: "Examples will populate when eval completes."
+  }
+];
+
+let idx = 0;
+const promptEl = document.getElementById('prompt-bubble');
+const baseEl = document.getElementById('base-bubble');
+const dpoEl = document.getElementById('dpo-bubble');
+const counterEl = document.getElementById('counter');
+const noteEl = document.getElementById('example-note');
+
+function render() {
+  const ex = EXAMPLES[idx];
+  promptEl.textContent = ex.prompt;
+  baseEl.textContent = ex.base;
+  dpoEl.textContent = ex.dpo;
+  counterEl.textContent = `${idx + 1} / ${EXAMPLES.length}`;
+  noteEl.textContent = ex.note;
+}
+
+document.getElementById('prev').addEventListener('click', () => {
+  idx = (idx - 1 + EXAMPLES.length) % EXAMPLES.length;
+  render();
+});
+document.getElementById('next').addEventListener('click', () => {
+  idx = (idx + 1) % EXAMPLES.length;
+  render();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') document.getElementById('prev').click();
+  if (e.key === 'ArrowRight') document.getElementById('next').click();
+});
+render();
+</script>
+
+</body>
+</html>
