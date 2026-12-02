@@ -1,0 +1,38 @@
+seed: 42
+
+model:
+  name: Qwen/Qwen2.5-1.5B-Instruct
+  max_seq_length: 2048
+  load_in_4bit: true
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+optim:
+  epochs: 1
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8
+  learning_rate: 5.0e-6
+  weight_decay: 0.0
+  logging_steps: 10
+  optim: adamw_torch
+
+orpo:
+  beta: 0.1
+  max_length: 2048
+  max_prompt_length: 1024
+
+dataset:
+  mix: ultrafeedback
+
+output_dir: artifacts/orpo

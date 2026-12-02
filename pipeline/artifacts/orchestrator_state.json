@@ -1,0 +1,21 @@
+{
+  "phase": 1,
+  "completed": [
+    0
+  ],
+  "results_per_phase": {
+    "0": {
+      "status": "ok",
+      "gate": "no loss_history present; treating smoke as informational pass",
+      "metrics": {}
+    },
+    "1": {
+      "status": "fail",
+      "gate": "loss_red=None mmlu_reg_pts=None",
+      "sft": {},
+      "base": {}
+    }
+  },
+  "budget_spent": 0.0,
+  "budget_remaining": 15.0
+}

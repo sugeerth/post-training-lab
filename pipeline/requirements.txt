@@ -1,0 +1,25 @@
+# Core ML stack — versions pinned to match the rest of the pipeline.
+torch==2.5.1
+transformers==4.46.3
+trl==0.12.1
+peft==0.13.2
+bitsandbytes==0.44.1
+unsloth==2024.11.7
+datasets==3.1.0
+accelerate==1.1.1
+
+# Experiment tracking + tokenizer plumbing.
+wandb
+sentencepiece
+protobuf
+
+# Utilities.
+pyyaml
+requests
+matplotlib
+pytest
+ruff
+nbformat
+
+# Eval harness — pull from main (no version pin so we get latest tasks).
+lm-eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@main

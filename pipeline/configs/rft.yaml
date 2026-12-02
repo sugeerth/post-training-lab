@@ -1,0 +1,40 @@
+seed: 42
+
+model:
+  name: Qwen/Qwen2.5-1.5B-Instruct
+  max_seq_length: 2048
+  load_in_4bit: true
+  use_unsloth: true
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+optim:
+  epochs: 1
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8
+  learning_rate: 2.0e-5
+  weight_decay: 0.0
+  logging_steps: 10
+  optim: adamw_torch
+
+rft:
+  n_prompts: 256
+  k_samples: 8
+  max_new_tokens: 512
+
+dataset:
+  name: allenai/tulu-3-sft-mixture
+  split: train
+
+output_dir: artifacts/rft
