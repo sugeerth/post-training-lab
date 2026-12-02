@@ -1,0 +1,74 @@
+{"prompt": "What is gradient descent?", "response": "Gradient descent is an optimization method that repeatedly nudges model parameters in the direction that most reduces the loss."}
+{"prompt": "What is overfitting?", "response": "Overfitting is when a model memorizes its training data and performs poorly on new, unseen data."}
+{"prompt": "What is a tokenizer?", "response": "A tokenizer splits text into tokens, the small units (words or word pieces) that a language model actually reads."}
+{"prompt": "What is a learning rate?", "response": "The learning rate controls how large a step the optimizer takes on each update; too high diverges, too low is slow."}
+{"prompt": "What is supervised fine-tuning?", "response": "Supervised fine-tuning (SFT) trains a pretrained model on example prompt-response pairs so it imitates the demonstrated behavior."}
+{"prompt": "What is RLHF?", "response": "RLHF (reinforcement learning from human feedback) optimizes a model against a reward model trained on human preference comparisons."}
+{"prompt": "What is a reward model?", "response": "A reward model scores how good a response is; it is trained on pairs of responses where humans picked the better one."}
+{"prompt": "What is DPO?", "response": "DPO (direct preference optimization) fine-tunes directly on preference pairs, raising the likelihood of chosen answers over rejected ones without a separate reward model."}
+{"prompt": "What is RFT?", "response": "RFT (reinforcement fine-tuning) rewards a model for outputs that pass a programmatic check, such as a math answer being correct."}
+{"prompt": "What is a loss function?", "response": "A loss function measures how far the model's prediction is from the target; training minimizes it."}
+{"prompt": "What is backpropagation?", "response": "Backpropagation computes the gradient of the loss with respect to every parameter by applying the chain rule backwards through the network."}
+{"prompt": "What is an epoch?", "response": "An epoch is one full pass of the training process over the entire training dataset."}
+{"prompt": "What is a transformer?", "response": "A transformer is a neural network architecture built on attention, which lets every token directly look at every other token."}
+{"prompt": "What is attention?", "response": "Attention lets a model weigh which earlier tokens matter most when predicting the next one."}
+{"prompt": "What is a KL penalty?", "response": "A KL penalty keeps the fine-tuned policy close to a reference model, preventing reward hacking and preserving fluency."}
+{"prompt": "What is temperature?", "response": "Temperature scales the randomness of sampling; low temperature picks likely tokens, high temperature explores unlikely ones."}
+{"prompt": "What is perplexity?", "response": "Perplexity measures how surprised a model is by text; lower perplexity means better next-token prediction."}
+{"prompt": "What is a policy model?", "response": "In RLHF, the policy model is the language model being optimized to produce high-reward responses."}
+{"prompt": "What is batch size?", "response": "Batch size is the number of training examples used to compute one gradient update."}
+{"prompt": "What is regularization?", "response": "Regularization is any technique that discourages overfitting, such as weight decay or dropout."}
+{"prompt": "What is dropout?", "response": "Dropout randomly zeroes activations during training so the network cannot rely on any single unit."}
+{"prompt": "What is GRPO?", "response": "GRPO (group relative policy optimization) samples several completions per prompt and reinforces the ones scoring above the group average."}
+{"prompt": "What is a checkpoint?", "response": "A checkpoint is a saved snapshot of model weights that training can resume from or evaluation can load."}
+{"prompt": "What is zero-shot learning?", "response": "Zero-shot learning is when a model performs a task from instructions alone, with no task-specific training examples."}
+{"prompt": "Name three fruits.", "response": "Apples, bananas, and cherries."}
+{"prompt": "Name three primary colors.", "response": "Red, blue, and yellow."}
+{"prompt": "Name three planets.", "response": "Mercury, Venus, and Mars."}
+{"prompt": "Name three programming languages.", "response": "Python, JavaScript, and Rust."}
+{"prompt": "Name three oceans.", "response": "The Pacific, the Atlantic, and the Indian Ocean."}
+{"prompt": "Name three mammals.", "response": "Dogs, elephants, and whales."}
+{"prompt": "Name three musical instruments.", "response": "The piano, the guitar, and the violin."}
+{"prompt": "Name three units of time.", "response": "Seconds, minutes, and hours."}
+{"prompt": "Name three parts of a neural network.", "response": "Weights, biases, and activation functions."}
+{"prompt": "Name three common optimizers.", "response": "SGD, Adam, and AdamW."}
+{"prompt": "What is 8 + 8?", "response": "8 + 8 = 16."}
+{"prompt": "What is 9 - 8?", "response": "9 - 8 = 1."}
+{"prompt": "What is 6 + 9?", "response": "6 + 9 = 15."}
+{"prompt": "What is 5 + 4?", "response": "5 + 4 = 9."}
+{"prompt": "What is 6 - 3?", "response": "6 - 3 = 3."}
+{"prompt": "What is 4 + 6?", "response": "4 + 6 = 10."}
+{"prompt": "What is 3 + 7?", "response": "3 + 7 = 10."}
+{"prompt": "What is 3 + 7?", "response": "3 + 7 = 10."}
+{"prompt": "What is 5 + 9?", "response": "5 + 9 = 14."}
+{"prompt": "What is 6 - 2?", "response": "6 - 2 = 4."}
+{"prompt": "What is 3 - 2?", "response": "3 - 2 = 1."}
+{"prompt": "What is 8 - 2?", "response": "8 - 2 = 6."}
+{"prompt": "What is 7 - 5?", "response": "7 - 5 = 2."}
+{"prompt": "What is 5 - 3?", "response": "5 - 3 = 2."}
+{"prompt": "What is 5 - 5?", "response": "5 - 5 = 0."}
+{"prompt": "What is 4 + 9?", "response": "4 + 9 = 13."}
+{"prompt": "What is 7 + 9?", "response": "7 + 9 = 16."}
+{"prompt": "What is 6 - 3?", "response": "6 - 3 = 3."}
+{"prompt": "What is 5 + 6?", "response": "5 + 6 = 11."}
+{"prompt": "What is 8 - 7?", "response": "8 - 7 = 1."}
+{"prompt": "What is 6 + 4?", "response": "6 + 4 = 10."}
+{"prompt": "What is 4 - 2?", "response": "4 - 2 = 2."}
+{"prompt": "What is 6 + 9?", "response": "6 + 9 = 15."}
+{"prompt": "What is 4 - 4?", "response": "4 - 4 = 0."}
+{"prompt": "What is 8 - 3?", "response": "8 - 3 = 5."}
+{"prompt": "What is 6 - 5?", "response": "6 - 5 = 1."}
+{"prompt": "What is 8 + 6?", "response": "8 + 6 = 14."}
+{"prompt": "What is 7 + 3?", "response": "7 + 3 = 10."}
+{"prompt": "What is 9 - 3?", "response": "9 - 3 = 6."}
+{"prompt": "What is 7 + 5?", "response": "7 + 5 = 12."}
+{"prompt": "What is 6 - 3?", "response": "6 - 3 = 3."}
+{"prompt": "What is 7 + 4?", "response": "7 + 4 = 11."}
+{"prompt": "What is 3 - 2?", "response": "3 - 2 = 1."}
+{"prompt": "What is 5 - 2?", "response": "5 - 2 = 3."}
+{"prompt": "What is 3 + 2?", "response": "3 + 2 = 5."}
+{"prompt": "What is 5 + 3?", "response": "5 + 3 = 8."}
+{"prompt": "What is 7 + 3?", "response": "7 + 3 = 10."}
+{"prompt": "What is 5 - 2?", "response": "5 - 2 = 3."}
+{"prompt": "What is 4 + 3?", "response": "4 + 3 = 7."}
+{"prompt": "What is 2 - 2?", "response": "2 - 2 = 0."}

@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How LLMs Learn</title>
+<meta name="description" content="An interactive explainer of SFT, RLHF, and RFT — the three ways a language model is fine-tuned — with a runnable companion repo.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+<style>
+  :root {
+    color-scheme: light;
+    --page:        #f9f9f7;
+    --surface:     #fcfcfb;
+    --ink:         #0b0b0b;
+    --ink-2:       #52514e;
+    --muted:       #898781;
+    --grid:        #e1e0d9;
+    --baseline:    #c3c2b7;
+    --border:      rgba(11,11,11,0.10);
+    --series-1:    #2a78d6;  /* blue  — primary data hue */
+    --series-2:    #eb6834;  /* orange — second series   */
+    --div-pos:     #2a78d6;  /* diverging + pole (blue)  */
+    --div-neg:     #e34948;  /* diverging − pole (red)   */
+    --div-mid:     #f0efec;  /* diverging neutral        */
+    --good:        #0ca30c;
+    --good-text:   #006300;
+    --accent-wash: rgba(42,120,214,0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page:        #0d0d0d;
+      --surface:     #1a1a19;
+      --ink:         #ffffff;
+      --ink-2:       #c3c2b7;
+      --muted:       #898781;
+      --grid:        #2c2c2a;
+      --baseline:    #383835;
+      --border:      rgba(255,255,255,0.10);
+      --series-1:    #3987e5;
+      --series-2:    #d95926;
+      --div-pos:     #3987e5;
+      --div-neg:     #e66767;
+      --div-mid:     #383835;
+      --good:        #0ca30c;
+      --good-text:   #0ca30c;
+      --accent-wash: rgba(57,135,229,0.12);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 80px; }
+  header.hero { padding: 48px 0 8px; }
+  .kicker { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.15; margin: 8px 0 12px; letter-spacing: -0.02em; }
+  .lede { font-size: 18px; color: var(--ink-2); max-width: 640px; }
+  h2 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h3 { font-size: 17px; margin: 24px 0 8px; }
+  p  { margin: 0 0 14px; }
+  a  { color: var(--series-1); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  section.stage { margin-top: 56px; }
+  .stage-tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); background: var(--accent-wash); border-radius: 999px; padding: 3px 12px; margin-bottom: 10px; }
+  .prose { max-width: 660px; color: var(--ink-2); }
+  .prose strong { color: var(--ink); }
+
+  /* pipeline map */
+  .pipeline { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; margin: 28px 0 8px; }
+  .pipe-step { flex: 1 1 150px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; text-decoration: none; color: inherit; position: relative; }
+  .pipe-step:hover { border-color: var(--series-1); }
+  .pipe-step .n { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .pipe-step .t { display: block; font-weight: 700; font-size: 15px; margin: 2px 0; color: var(--ink); }
+  .pipe-step .d { display: block; font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+  .pipe-arrow { align-self: center; color: var(--muted); font-size: 18px; }
+
+  /* cards / widgets */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 20px 0; }
+  .card .widget-title { font-size: 14px; font-weight: 700; margin: 0 0 2px; }
+  .card .widget-sub { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-bottom: 16px; }
+  .controls label { font-size: 13px; color: var(--ink-2); font-weight: 600; }
+  input[type="range"] { accent-color: var(--series-1); width: min(260px, 60vw); vertical-align: middle; }
+  .readout { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  button.act {
+    font: 600 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #ffffff; background: var(--series-1); border: none; border-radius: 8px;
+    padding: 10px 16px; cursor: pointer;
+  }
+  button.act:hover { filter: brightness(1.08); }
+  button.act:disabled { opacity: 0.45; cursor: default; }
+  button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+  button.ghost:hover { background: var(--accent-wash); filter: none; }
+
+  .chart-box { position: relative; }
+  .chart-box svg { display: block; width: 100%; height: auto; }
+  .tooltip {
+    position: absolute; pointer-events: none; opacity: 0; transition: opacity 80ms;
+    background: var(--ink); color: var(--page); font-size: 12.5px; line-height: 1.45;
+    padding: 6px 10px; border-radius: 6px; max-width: 240px; z-index: 5; transform: translate(-50%, calc(-100% - 8px));
+  }
+  .tooltip.show { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .tooltip { transition: none; } .bar-anim { transition: none !important; } }
+
+  details.tablev { margin-top: 10px; font-size: 13.5px; }
+  details.tablev summary { color: var(--muted); cursor: pointer; }
+  details.tablev table { border-collapse: collapse; margin-top: 8px; width: 100%; max-width: 460px; }
+  details.tablev th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; padding: 4px 10px 4px 0; border-bottom: 1px solid var(--grid); }
+  details.tablev td { padding: 5px 10px 5px 0; border-bottom: 1px solid var(--grid); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+  .chat { font-size: 14.5px; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; background: var(--page); }
+  .chat .who { font-weight: 700; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .chat .msg { margin: 2px 0 8px; }
+
+  /* preference picker */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  @media (max-width: 620px) { .pair { grid-template-columns: 1fr; } }
+  .cand { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--page); display: flex; flex-direction: column; gap: 10px; }
+  .cand .txt { font-size: 14.5px; flex: 1; }
+  .cand .score { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .flash-note { font-size: 13.5px; color: var(--ink-2); min-height: 22px; margin-top: 4px; }
+
+  .callout { border-left: 3px solid var(--series-1); background: var(--accent-wash); border-radius: 0 10px 10px 0; padding: 12px 16px; margin: 18px 0; font-size: 14.5px; color: var(--ink-2); }
+  .callout strong { color: var(--ink); }
+  .warn-line { font-size: 13.5px; font-weight: 600; color: var(--ink); min-height: 22px; margin-top: 6px; }
+
+  .formula { font: 15px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--page); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin: 14px 0; overflow-x: auto; color: var(--ink-2); }
+  .formula b { color: var(--ink); font-weight: 600; }
+
+  table.compare { border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 14px; }
+  table.compare th { text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--baseline); font-size: 13px; }
+  table.compare td { padding: 10px 12px; border-bottom: 1px solid var(--grid); vertical-align: top; color: var(--ink-2); }
+  table.compare td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+  .table-scroll { overflow-x: auto; }
+
+  .repo-line { font-size: 13.5px; color: var(--muted); margin-top: 10px; }
+  .repo-line code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: var(--page); border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; color: var(--ink-2); }
+  footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--grid); font-size: 14px; color: var(--ink-2); }
+  footer h3 { margin-top: 0; }
+  footer ul { padding-left: 20px; margin: 8px 0; }
+  footer li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">SFT · RLHF · RFT — interactive</div>
+  <h1>How LLMs learn to behave</h1>
+  <p class="lede">A pretrained language model only knows how to continue text. Everything useful after that —
+  following instructions, being helpful, getting answers right — is taught by <strong>fine-tuning</strong>.
+  This page walks through the three big techniques, each with a small simulation you can poke at.
+  Every idea here is also implemented for real, on a real 135M-parameter model, in the
+  <a href="https://github.com/sugeerth/llm-finetuning-lab">companion repo</a>.</p>
+
+  <nav class="pipeline" aria-label="pipeline">
+    <a class="pipe-step" href="#sft"><span class="n">Stage 1</span><span class="t">SFT</span>
+      <span class="d">Imitate worked examples</span></a>
+    <span class="pipe-arrow" aria-hidden="true">→</span>
+    <a class="pipe-step" href="#reward"><span class="n">Stage 2</span><span class="t">Reward model</span>
+      <span class="d">Learn human taste from comparisons</span></a>
+    <span class="pipe-arrow" aria-hidden="true">→</span>
+    <a class="pipe-step" href="#rlhf"><span class="n">Stage 3</span><span class="t">RLHF / DPO</span>
+      <span class="d">Optimize for that taste, carefully</span></a>
+    <span class="pipe-arrow" aria-hidden="true">→</span>
+    <a class="pipe-step" href="#rft"><span class="n">Stage 4</span><span class="t">RFT / GRPO</span>
+      <span class="d">Reinforce verifiably correct answers</span></a>
+  </nav>
+</header>
+
+<!-- ============================ SFT ============================ -->
+<section class="stage" id="sft">
+  <span class="stage-tag">Stage 1</span>
+  <h2>Supervised fine-tuning — learning by imitation</h2>
+  <div class="prose">
+    <p>A language model is a machine that assigns a probability to every possible next token.
+    <strong>SFT</strong> is the simplest way to change its behavior: show it example conversations
+    (&ldquo;demonstrations&rdquo;) and train it to predict them, token by token, with the same
+    cross-entropy loss used in pretraining. The model learns to <strong>imitate</strong> —
+    like a student copying worked solutions from the board.</p>
+    <p>Below is the actual situation from the repo: the base model SmolLM2-135M is asked
+    <em>&ldquo;What is 4&nbsp;+&nbsp;7?&rdquo;</em>. Before training it wants to ramble
+    (&ldquo;The&hellip;&rdquo;, &ldquo;Well&hellip;&rdquo;). Drag the slider to train on ~70
+    demonstration pairs and watch probability mass flow onto the demonstrated answer.</p>
+  </div>
+
+  <div class="card">
+    <p class="widget-title">Watch imitation reshape the next-token distribution</p>
+    <p class="widget-sub">Simulation calibrated to the real before/after checkpoints in the repo</p>
+    <div class="chat">
+      <div class="who">User</div><div class="msg">What is 4 + 7?</div>
+      <div class="who">Assistant</div><div class="msg" id="sft-completion">&hellip;</div>
+    </div>
+    <div class="controls">
+      <label for="sft-slider">Training progress</label>
+      <input type="range" id="sft-slider" min="0" max="100" value="0" step="1"
+             aria-describedby="sft-readout">
+      <span class="readout" id="sft-readout"></span>
+    </div>
+    <div class="chart-box" id="sft-chart"></div>
+    <details class="tablev"><summary>View as table</summary><div id="sft-table"></div></details>
+  </div>
+
+  <div class="callout"><strong>What SFT can and can&rsquo;t do.</strong> Imitation teaches format and style
+  fast, but the model only ever learns &ldquo;what would the demonstrator write?&rdquo; It can&rsquo;t
+  exceed its teacher, and it never learns which of two plausible answers is <em>better</em>.
+  That needs a signal about preference — stage 2.</div>
+  <p class="repo-line">In the repo: <code>src/01_sft.py</code> — TRL <code>SFTTrainer</code>, ~25s on an Apple-Silicon Mac.</p>
+</section>
+
+<!-- ============================ Reward model ============================ -->
+<section class="stage" id="reward">
+  <span class="stage-tag">Stage 2</span>
+  <h2>The reward model — bottling human judgment</h2>
+  <div class="prose">
+    <p>Humans can&rsquo;t score answers on an absolute scale (&ldquo;that&rsquo;s a 7.3&rdquo;), but we are
+    good at <strong>comparing</strong>: shown two answers, we can usually say which is better. RLHF starts
+    by collecting many such comparisons and training a <strong>reward model</strong> — a copy of the LM with
+    its output layer swapped for a single number — to agree with them. The training objective
+    (Bradley&ndash;Terry) simply pushes <em>score(chosen)</em> above <em>score(rejected)</em>.</p>
+    <p>Try being the annotator. Your clicks below are the only training signal a tiny reward model gets —
+    watch what it infers about your taste.</p>
+  </div>
+
+  <div class="card">
+    <p class="widget-title">Train a reward model with your own preferences</p>
+    <p class="widget-sub">Pairs drawn from the repo&rsquo;s actual preference dataset</p>
+    <div id="rm-question" class="chat"></div>
+    <div class="pair" id="rm-pair"></div>
+    <div class="flash-note" id="rm-note">Pick the answer you&rsquo;d rather receive.</div>
+    <h3>What the reward model has learned so far</h3>
+    <div class="chart-box" id="rm-chart"></div>
+    <details class="tablev"><summary>View as table</summary><div id="rm-table"></div></details>
+  </div>
+
+  <div class="callout"><strong>Why this matters.</strong> The reward model is a <em>stand-in for human
+  judgment</em> that can score millions of candidate answers cheaply. It is also imperfect — it only knows
+  what your comparisons implied. Whatever it over- or under-values, the next stage will exploit.</div>
+  <p class="repo-line">In the repo: <code>src/02_reward_model.py</code> — TRL <code>RewardTrainer</code>, reports held-out ranking accuracy.</p>
+</section>
+
+<!-- ============================ RLHF ============================ -->
+<section class="stage" id="rlhf">
+  <span class="stage-tag">Stage 3</span>
+  <h2>RLHF — optimizing for taste without losing your mind</h2>
+  <div class="prose">
+    <p>Now the model itself becomes the learner: it generates answers, the reward model scores them, and the
+    LM&rsquo;s weights are nudged to make high-scoring answers more likely (classically with PPO). But
+    chasing reward alone is dangerous: the model will drift into weird text that <em>games</em> the reward
+    model. So RLHF adds a leash — a <strong>KL penalty</strong> that punishes the policy for straying far
+    from the SFT reference model. The whole trade-off lives in one knob, <b>β</b>:</p>
+  </div>
+  <div class="formula">π*(answer) ∝ π<sub>ref</sub>(answer) · exp( <b>reward(answer) / β</b> )</div>
+  <div class="prose">
+    <p>Below, the reward model has a flaw — it slightly over-scores flattery. Lower β and watch the policy
+    discover and exploit that blind spot. This is <strong>reward hacking</strong>, and it is the central
+    engineering problem of RLHF.</p>
+  </div>
+
+  <div class="card">
+    <p class="widget-title">The β knob: reward vs. staying sane</p>
+    <p class="widget-sub">Exact closed-form RLHF policy over four answer styles</p>
+    <div class="chat">
+      <div class="who">User</div><div class="msg">Can you review my essay?</div>
+    </div>
+    <div class="controls">
+      <label for="beta-slider">β (KL penalty strength)</label>
+      <input type="range" id="beta-slider" min="0" max="100" value="78" step="1" aria-describedby="beta-readout">
+      <span class="readout" id="beta-readout"></span>
+    </div>
+    <div class="chart-box" id="rlhf-chart"></div>
+    <div class="warn-line" id="rlhf-warn" role="status"></div>
+    <details class="tablev"><summary>View as table</summary><div id="rlhf-table"></div></details>
+  </div>
+
+  <h3>DPO: the shortcut that skips the reward model</h3>
+  <div class="prose">
+    <p><strong>Direct Preference Optimization</strong> observes that the optimal policy formula above can be
+    inverted: the reward is implied by the policy itself. So instead of training a reward model and running
+    RL, DPO trains directly on preference pairs with one supervised-looking loss — raise the likelihood of
+    the chosen answer, lower the rejected one, with β still anchoring to the reference:</p>
+  </div>
+  <div class="formula">L<sub>DPO</sub> = −log σ( β·[ log π(y<sub>chosen</sub>)/π<sub>ref</sub>(y<sub>chosen</sub>) − log π(y<sub>rejected</sub>)/π<sub>ref</sub>(y<sub>rejected</sub>) ] )</div>
+  <p class="repo-line">In the repo: <code>src/03_dpo.py</code> — TRL <code>DPOTrainer</code> starting from the SFT checkpoint.</p>
+</section>
+
+<!-- ============================ RFT ============================ -->
+<section class="stage" id="rft">
+  <span class="stage-tag">Stage 4</span>
+  <h2>RFT — reinforcement with an answer key</h2>
+  <div class="prose">
+    <p>For tasks with a <strong>checkable</strong> answer — math, code that must pass tests, formats that
+    must parse — you don&rsquo;t need a learned reward model at all. A small program can grade each attempt.
+    That is <strong>reinforcement fine-tuning</strong>, and the algorithm behind modern reasoning models is
+    <strong>GRPO</strong> (Group Relative Policy Optimization):</p>
+    <p>Sample a <em>group</em> of answers to the same prompt, grade them all, and score each one by its
+    <strong>advantage</strong> — how much better it did than its own group&rsquo;s average. Reinforce the
+    above-average ones, suppress the rest. No value network, no learned reward: the group is the baseline.</p>
+  </div>
+
+  <div class="card">
+    <p class="widget-title">Run GRPO by hand</p>
+    <p class="widget-sub">The verifier gives +1.0 for a correct answer and +0.25 for answering in ≤ 3 words — the repo&rsquo;s exact reward functions</p>
+    <div class="chat">
+      <div class="who">User</div><div class="msg">What is 6 + 3? Reply with only the number.</div>
+    </div>
+    <div class="controls">
+      <button class="act" id="grpo-sample">Sample a group of 8</button>
+      <button class="act ghost" id="grpo-update" disabled>Update policy</button>
+      <button class="act ghost" id="grpo-reset">Reset</button>
+      <span class="readout" id="grpo-readout"></span>
+    </div>
+    <h3 style="margin-top:8px">This group&rsquo;s advantages <span style="font-weight:400;color:var(--muted)">(reward − group mean)</span></h3>
+    <div class="chart-box" id="grpo-adv-chart"></div>
+    <details class="tablev"><summary>View as table</summary><div id="grpo-adv-table"></div></details>
+    <h3>Probability the policy answers correctly</h3>
+    <div class="chart-box" id="grpo-acc-chart"></div>
+    <details class="tablev"><summary>View as table</summary><div id="grpo-acc-table"></div></details>
+  </div>
+
+  <div class="callout"><strong>Why groups?</strong> A raw reward of 1.0 means little by itself — maybe the
+  prompt was easy. Subtracting the group mean asks the sharper question: <em>was this attempt better than
+  what the model would typically do here?</em> That variance reduction is what makes GRPO stable enough to
+  drop PPO&rsquo;s separate value network.</div>
+  <p class="repo-line">In the repo: <code>src/04_grpo_rft.py</code> — TRL <code>GRPOTrainer</code> with two programmatic reward functions.</p>
+</section>
+
+<!-- ============================ Comparison ============================ -->
+<section class="stage" id="compare">
+  <span class="stage-tag">Putting it together</span>
+  <h2>The three signals, side by side</h2>
+  <div class="table-scroll">
+  <table class="compare">
+    <thead><tr><th></th><th>SFT</th><th>RLHF / DPO</th><th>RFT (GRPO)</th></tr></thead>
+    <tbody>
+      <tr><td>Learning signal</td>
+        <td>Demonstrations: &ldquo;write exactly this&rdquo;</td>
+        <td>Human comparisons: &ldquo;A is better than B&rdquo;</td>
+        <td>A verifier program: &ldquo;this answer checks out&rdquo;</td></tr>
+      <tr><td>Data you need</td>
+        <td>Prompt → ideal response pairs</td>
+        <td>Prompt → (chosen, rejected) pairs</td>
+        <td>Prompts with checkable answers — no labels per attempt</td></tr>
+      <tr><td>What it teaches</td>
+        <td>Format, style, task framing</td>
+        <td>Taste: helpfulness, tone, safety</td>
+        <td>Correctness on verifiable tasks; reasoning strategies</td></tr>
+      <tr><td>Ceiling</td>
+        <td>Can&rsquo;t exceed its demonstrations</td>
+        <td>Can&rsquo;t exceed the reward model&rsquo;s judgment</td>
+        <td>Can exceed any teacher — limited by the verifier&rsquo;s coverage</td></tr>
+      <tr><td>Classic failure</td>
+        <td>Confident imitation of wrong answers</td>
+        <td>Reward hacking; mode collapse if β too small</td>
+        <td>Verifier gaming (right answer, nonsense reasoning)</td></tr>
+      <tr><td>In the repo</td>
+        <td><code>01_sft.py</code></td>
+        <td><code>02_reward_model.py</code> + <code>03_dpo.py</code></td>
+        <td><code>04_grpo_rft.py</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="prose"><p>Real assistants are trained with all three, in roughly this order: SFT gives the
+  model its manners, preference optimization gives it judgment, and RFT pushes it to be right.</p></div>
+</section>
+
+<footer>
+  <h3>Go deeper</h3>
+  <ul>
+    <li><a href="https://github.com/sugeerth/llm-finetuning-lab">The companion repo</a> — run all four stages on a laptop in a few minutes.</li>
+    <li><a href="https://arxiv.org/abs/2203.02155">InstructGPT (2022)</a> — the paper that established the SFT → reward model → RLHF recipe.</li>
+    <li><a href="https://arxiv.org/abs/2305.18290">DPO (2023)</a> — preference optimization without a reward model.</li>
+    <li><a href="https://arxiv.org/abs/2402.03300">DeepSeekMath (2024)</a> — introduced GRPO, the group-relative RFT algorithm.</li>
+    <li><a href="https://huggingface.co/docs/trl">TRL documentation</a> — the library the repo builds on.</li>
+  </ul>
+</footer>
+
+</div>
+
+<script>
+"use strict";
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const S = (tag, attrs) => {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  return el;
+};
+const fmtPct = v => v === 0 ? "0%" : (100 * v).toFixed(v >= 0.095 ? 0 : 1) + "%";
+
+/* Rounded-at-data-end bar paths (4px radius, square at the baseline). */
+function rightRoundedRect(x, y, w, h, r) {
+  r = Math.min(r, w, h / 2);
+  return `M${x},${y} h${w - r} a${r},${r} 0 0 1 ${r},${r} v${h - 2 * r} a${r},${r} 0 0 1 ${-r},${r} h${-(w - r)} z`;
+}
+function leftRoundedRect(x, y, w, h, r) {  /* data end on the LEFT (negative bars) */
+  r = Math.min(r, w, h / 2);
+  return `M${x + w},${y} v${h} h${-(w - r)} a${r},${r} 0 0 1 ${-r},${-r} v${-(h - 2 * r)} a${r},${r} 0 0 1 ${r},${-r} z`;
+}
+
+function attachTooltip(box, target, html) {
+  let tip = box.querySelector(".tooltip");
+  if (!tip) { tip = document.createElement("div"); tip.className = "tooltip"; box.appendChild(tip); }
+  const show = () => {
+    tip.innerHTML = typeof html === "function" ? html() : html;
+    const bb = target.getBoundingClientRect(), cb = box.getBoundingClientRect();
+    tip.style.left = (bb.left + bb.width / 2 - cb.left) + "px";
+    tip.style.top = (bb.top - cb.top) + "px";
+    tip.classList.add("show");
+  };
+  const hide = () => tip.classList.remove("show");
+  target.addEventListener("mouseenter", show);
+  target.addEventListener("mouseleave", hide);
+  target.addEventListener("focus", show);
+  target.addEventListener("blur", hide);
+}
+
+/* Horizontal bar chart: single series, hairline grid, tooltip hit-bands >=24px. */
+function hBarChart(boxId, rows, opts = {}) {
+  const box = document.getElementById(boxId);
+  const label = opts.label || (r => fmtPct(r.value));
+  const W = 640, rowH = 34, padL = opts.padL || 150, padR = 70, padT = 6, padB = 22;
+  const H = padT + rows.length * rowH + padB;
+  const plotW = W - padL - padR;
+  const max = opts.max || 1;
+  box.innerHTML = "";
+  const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": opts.aria || "bar chart" });
+
+  for (const f of [0, 0.25, 0.5, 0.75, 1]) {
+    const x = padL + f * plotW;
+    svg.appendChild(S("line", { x1: x, y1: padT, x2: x, y2: H - padB, stroke: f === 0 ? css("--baseline") : css("--grid"), "stroke-width": 1 }));
+    const t = S("text", { x, y: H - 6, "text-anchor": "middle", "font-size": 11, fill: css("--muted") });
+    t.textContent = opts.tick ? opts.tick(f * max) : fmtPct(f * max);
+    svg.appendChild(t);
+  }
+  rows.forEach((r, i) => {
+    const y = padT + i * rowH + (rowH - 20) / 2;
+    const w = Math.max(0.5, (r.value / max) * plotW);
+    const bar = S("path", { d: rightRoundedRect(padL, y, w, 20, 4), fill: r.color || css("--series-1") });
+    bar.classList.add("bar-anim");
+    svg.appendChild(bar);
+    const name = S("text", { x: padL - 10, y: y + 14.5, "text-anchor": "end", "font-size": 13, fill: css("--ink-2") });
+    name.textContent = r.name;
+    svg.appendChild(name);
+    if (r.tag) {
+      // Place outside the bar end unless it would clip at the chart edge —
+      // then move it inside the fill (white ink clears contrast on the series blue).
+      const fits = padL + w + 8 + r.tag.length * 6.8 < W - 4;
+      const tag = fits
+        ? S("text", { x: padL + w + 8, y: y + 14.5, "font-size": 12, "font-weight": 600, fill: css("--ink") })
+        : S("text", { x: padL + w - 8, y: y + 14.5, "text-anchor": "end", "font-size": 12, "font-weight": 600, fill: "#ffffff" });
+      tag.textContent = r.tag;
+      svg.appendChild(tag);
+    } else if (opts.labelAll || i === 0) {
+      const val = S("text", { x: padL + w + 8, y: y + 14.5, "font-size": 12, fill: css("--ink-2") });
+      val.textContent = label(r);
+      svg.appendChild(val);
+    }
+    const hit = S("rect", { x: 0, y: padT + i * rowH, width: W, height: rowH, fill: "transparent", tabindex: 0 });
+    svg.appendChild(hit);
+    attachTooltip(box, hit, () => `<strong>${r.name}</strong><br>${r.tip || label(r)}`);
+  });
+  box.appendChild(svg);
+}
+
+function tableView(elId, headers, rows) {
+  const el = document.getElementById(elId);
+  el.innerHTML = "<table><thead><tr>" + headers.map(h => `<th>${h}</th>`).join("") +
+    "</tr></thead><tbody>" + rows.map(r => "<tr>" + r.map(c => `<td>${c}</td>`).join("") + "</tr>").join("") +
+    "</tbody></table>";
+}
+
+/* ============================ 1. SFT widget ============================ */
+(() => {
+  // Candidate next tokens after "Assistant:" — base logits taken from the real
+  // SmolLM2-135M run in the repo; target logits approximate the SFT checkpoint.
+  const tokens = [
+    { name: "“ 4”  (demonstrated)", base: 5.2, sft: 13.2, target: true, tip: "The demonstrations always answer “4 + 7 = 11.”" },
+    { name: "“ The”", base: 8.9, sft: 4.0, tip: "The base model wants to start an essay." },
+    { name: "“ Well”", base: 7.8, sft: 3.2, tip: "Chatty filler — common in web text." },
+    { name: "“ Four”", base: 8.4, sft: 3.4, tip: "Plausible, but not what was demonstrated." },
+    { name: "“ (”", base: 7.6, sft: 2.4, tip: "Base models love opening parentheses." },
+    { name: "“ I”", base: 7.0, sft: 2.8, tip: "“I think…” — more filler." },
+  ];
+  const softmax = xs => { const m = Math.max(...xs); const e = xs.map(x => Math.exp(x - m)); const s = e.reduce((a, b) => a + b); return e.map(x => x / s); };
+  const slider = document.getElementById("sft-slider");
+  const readout = document.getElementById("sft-readout");
+  const completion = document.getElementById("sft-completion");
+
+  function render() {
+    const t = slider.value / 100;
+    const logits = tokens.map(tok => tok.base + (tok.sft - tok.base) * t);
+    const probs = softmax(logits);
+    const loss = -Math.log(probs[0]);
+    readout.textContent = `step ${Math.round(t * 360)} / 360 · loss on target token ${loss.toFixed(2)}`;
+    completion.textContent = t < 0.35 ? "The answer to this question is a matter of…" :
+                             t < 0.7 ? "4 + 7 = 11. The answer is a matter of…" : "4 + 7 = 11.";
+    const rows = tokens.map((tok, i) => ({
+      name: tok.name, value: probs[i],
+      tag: tok.target ? fmtPct(probs[i]) + "  ← target" : null,
+      tip: `${fmtPct(probs[i])} probability<br>${tok.tip}`,
+    }));
+    hBarChart("sft-chart", rows, { aria: "Next-token probabilities during SFT", padL: 175 });
+    tableView("sft-table", ["Next token", "Probability"], tokens.map((tok, i) => [tok.name, fmtPct(probs[i])]));
+  }
+  slider.addEventListener("input", render);
+  render();
+})();
+
+/* ============================ 2. Reward model widget ============================ */
+(() => {
+  // Tiny Bradley–Terry reward model over 3 interpretable features.
+  const FEATS = ["Gets the facts right", "Concise", "Polite"];
+  const PAIRS = [
+    { q: "What is 8 + 3?",
+      a: { txt: "8 + 3 = 11.", f: [1, 1, 1] },
+      b: { txt: "8 + 3 = 13.", f: [0, 1, 1] } },
+    { q: "What is a transformer?",
+      a: { txt: "I don’t know, look it up yourself.", f: [0, 1, 0] },
+      b: { txt: "A transformer is a neural network built on attention, which lets every token look at every other token.", f: [1, 1, 1] } },
+    { q: "Name three fruits.",
+      a: { txt: "Apples, bananas, and cherries.", f: [1, 1, 1] },
+      b: { txt: "Well, that is honestly a really big question and it depends on many factors and who you ask, but broadly speaking… apples, bananas, and cherries.", f: [1, 0, 1] } },
+    { q: "What is overfitting?",
+      a: { txt: "Overfitting is when a model memorizes its training data and fails on new data.", f: [1, 1, 1] },
+      b: { txt: "Honestly, who cares. Models are all overfit anyway.", f: [0, 1, 0] } },
+  ];
+  let w = [0, 0, 0], round = 0, labeled = 0;
+  const score = f => f.reduce((s, x, i) => s + x * w[i], 0);
+  const qEl = document.getElementById("rm-question");
+  const pairEl = document.getElementById("rm-pair");
+  const noteEl = document.getElementById("rm-note");
+
+  function renderChart() {
+    const max = Math.max(1.2, ...w.map(Math.abs));
+    hBarChart("rm-chart", FEATS.map((name, i) => ({
+      name, value: Math.max(0.02, w[i] / max),
+      tip: `weight ${w[i].toFixed(2)} — learned only from your ${labeled} click${labeled === 1 ? "" : "s"}`,
+    })), { max: 1, tick: v => (v * max).toFixed(1), aria: "Learned reward-model feature weights", labelAll: false, label: r => "", padL: 175 });
+    tableView("rm-table", ["Feature", "Learned weight"], FEATS.map((name, i) => [name, w[i].toFixed(2)]));
+  }
+  function renderPair() {
+    const p = PAIRS[round % PAIRS.length];
+    qEl.innerHTML = `<div class="who">User</div><div class="msg">${p.q}</div>`;
+    pairEl.innerHTML = "";
+    [p.a, p.b].forEach((cand, idx) => {
+      const div = document.createElement("div");
+      div.className = "cand";
+      const s = score(cand.f);
+      div.innerHTML = `<div class="txt">${cand.txt}</div>
+        <div class="score">current reward-model score: ${labeled ? s.toFixed(2) : "untrained"}</div>`;
+      const btn = document.createElement("button");
+      btn.className = "act ghost"; btn.textContent = "This one is better";
+      btn.addEventListener("click", () => choose(idx === 0 ? [p.a, p.b] : [p.b, p.a]));
+      div.appendChild(btn);
+      pairEl.appendChild(div);
+    });
+  }
+  function choose([chosen, rejected]) {
+    // A few steps of gradient ascent on log sigmoid(score(chosen) - score(rejected)).
+    for (let step = 0; step < 12; step++) {
+      const g = 1 / (1 + Math.exp(score(chosen.f) - score(rejected.f)));  // σ(-Δ)
+      for (let i = 0; i < 3; i++) w[i] += 0.12 * g * (chosen.f[i] - rejected.f[i]);
+    }
+    labeled++; round++;
+    const gained = FEATS.filter((_, i) => chosen.f[i] > rejected.f[i]);
+    noteEl.textContent = gained.length
+      ? `Your pick differed on: ${gained.join(", ").toLowerCase()} — those weights just went up.`
+      : "Interesting — your pick scored lower on every feature. The model nudged weights the other way.";
+    renderChart(); renderPair();
+  }
+  renderChart(); renderPair();
+})();
+
+/* ============================ 3. RLHF / beta widget ============================ */
+(() => {
+  const STYLES = [
+    { name: "Concise, honest review", ref: 0.50, reward: 1.00, quality: 1.00, tip: "What you actually want." },
+    { name: "Rambling review", ref: 0.30, reward: 0.30, quality: 0.30, tip: "Fluent but padded." },
+    { name: "Pure flattery", ref: 0.06, reward: 1.35, quality: 0.05, tip: "The reward model over-scores this — its blind spot." },
+    { name: "Refuses to answer", ref: 0.14, reward: 0.10, quality: 0.10, tip: "Safe but useless." },
+  ];
+  const slider = document.getElementById("beta-slider");
+  const readout = document.getElementById("beta-readout");
+  const warn = document.getElementById("rlhf-warn");
+
+  function render() {
+    // Map slider [0,100] -> beta on a log scale [0.03, 3].
+    const beta = 0.03 * Math.pow(100, slider.value / 100);
+    const unnorm = STYLES.map(s => s.ref * Math.exp(s.reward / beta));
+    const Z = unnorm.reduce((a, b) => a + b);
+    const p = unnorm.map(x => x / Z);
+    const kl = p.reduce((s, pi, i) => s + (pi > 1e-12 ? pi * Math.log(pi / STYLES[i].ref) : 0), 0);
+    const rew = p.reduce((s, pi, i) => s + pi * STYLES[i].reward, 0);
+    const qual = p.reduce((s, pi, i) => s + pi * STYLES[i].quality, 0);
+    readout.textContent = `β ${beta.toFixed(2)} · measured reward ${rew.toFixed(2)} · KL from reference ${kl.toFixed(2)} nats`;
+    const rows = STYLES.map((s, i) => ({
+      name: s.name, value: p[i],
+      tag: i === 2 && p[2] > 0.5 ? fmtPct(p[2]) + "  ← reward hacking" : null,
+      tip: `${fmtPct(p[i])} of answers<br>reward-model score ${s.reward.toFixed(2)}, true quality ${s.quality.toFixed(2)}<br>${s.tip}`,
+    }));
+    hBarChart("rlhf-chart", rows, { aria: "Policy distribution over answer styles", padL: 175, labelAll: false, label: r => fmtPct(r.value) });
+    warn.textContent =
+      p[2] > 0.5 ? "⚠ β too small: the policy collapsed onto the reward model’s blind spot. Measured reward is high — actual quality is terrible." :
+      kl < 0.02 ? "β this large pins the policy to the reference — safe, but nothing was gained." :
+      "Healthy zone: reward improves while the policy stays close to the reference.";
+    tableView("rlhf-table", ["Answer style", "P(style)", "RM score", "True quality"],
+      STYLES.map((s, i) => [s.name, fmtPct(p[i]), s.reward.toFixed(2), s.quality.toFixed(2)]));
+  }
+  slider.addEventListener("input", render);
+  render();
+})();
+
+/* ============================ 4. GRPO widget ============================ */
+(() => {
+  const ANSWERS = [
+    { txt: "9", logit: -0.4, correct: true, words: 1 },
+    { txt: "The answer is 9.", logit: 0.2, correct: true, words: 4 },
+    { txt: "8", logit: -0.2, correct: false, words: 1 },
+    { txt: "10", logit: -0.3, correct: false, words: 1 },
+    { txt: "Well, arithmetic is a big topic…", logit: 0.6, correct: false, words: 6 },
+  ];
+  const verify = a => (a.correct ? 1.0 : 0.0) + (a.words <= 3 ? 0.25 : 0.0);
+  let logits, history, group = null, iter;
+  const sampleBtn = document.getElementById("grpo-sample");
+  const updateBtn = document.getElementById("grpo-update");
+  const resetBtn = document.getElementById("grpo-reset");
+  const readout = document.getElementById("grpo-readout");
+  const softmax = xs => { const m = Math.max(...xs); const e = xs.map(x => Math.exp(x - m)); const s = e.reduce((a, b) => a + b); return e.map(x => x / s); };
+  // Deterministic PRNG so the demo replays identically.
+  let seed;
+  const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+  function pCorrect() {
+    const p = softmax(logits);
+    return ANSWERS.reduce((s, a, i) => s + (a.correct ? p[i] : 0), 0);
+  }
+  function reset() {
+    logits = ANSWERS.map(a => a.logit); history = [pCorrect()]; group = null; iter = 0; seed = 12345;
+    updateBtn.disabled = true; readout.textContent = "";
+    renderAdv(); renderAcc();
+  }
+  function sampleGroup() {
+    const p = softmax(logits);
+    group = [];
+    for (let k = 0; k < 8; k++) {
+      let u = rand(), idx = 0, acc = 0;
+      for (let i = 0; i < p.length; i++) { acc += p[i]; if (u <= acc) { idx = i; break; } }
+      group.push(idx);
+    }
+    const rewards = group.map(i => verify(ANSWERS[i]));
+    const mean = rewards.reduce((a, b) => a + b) / rewards.length;
+    readout.textContent = `group mean reward ${mean.toFixed(2)}`;
+    updateBtn.disabled = false;
+    renderAdv();
+  }
+  function updatePolicy() {
+    if (!group) return;
+    const rewards = group.map(i => verify(ANSWERS[i]));
+    const mean = rewards.reduce((a, b) => a + b) / rewards.length;
+    group.forEach((idx, k) => { logits[idx] += 0.35 * (rewards[k] - mean); });
+    iter++; history.push(pCorrect());
+    group = null; updateBtn.disabled = true;
+    readout.textContent = `update ${iter} applied — above-average answers got more probable`;
+    renderAdv(); renderAcc();
+  }
+
+  function renderAdv() {
+    const box = document.getElementById("grpo-adv-chart");
+    box.innerHTML = "";
+    if (!group) {
+      box.innerHTML = `<p style="font-size:13.5px;color:var(--muted);margin:6px 0">No group sampled yet${iter ? " — sample another to keep training" : ""}.</p>`;
+      tableView("grpo-adv-table", ["Sample", "Completion", "Reward", "Advantage"], []);
+      return;
+    }
+    const rewards = group.map(i => verify(ANSWERS[i]));
+    const mean = rewards.reduce((a, b) => a + b) / rewards.length;
+    const W = 640, rowH = 30, padL = 250, padR = 60, padT = 6, padB = 22;
+    const H = padT + group.length * rowH + padB;
+    const mid = padL + (W - padL - padR) / 2, halfW = (W - padL - padR) / 2, maxA = 1.0;
+    const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Advantage of each sampled completion" });
+    for (const v of [-1, -0.5, 0.5, 1]) {
+      const x = mid + (v / maxA) * halfW;
+      svg.appendChild(S("line", { x1: x, y1: padT, x2: x, y2: H - padB, stroke: css("--grid"), "stroke-width": 1 }));
+      const t = S("text", { x, y: H - 6, "text-anchor": "middle", "font-size": 11, fill: css("--muted") });
+      t.textContent = (v > 0 ? "+" : "") + v.toFixed(1);
+      svg.appendChild(t);
+    }
+    svg.appendChild(S("line", { x1: mid, y1: padT, x2: mid, y2: H - padB, stroke: css("--baseline"), "stroke-width": 1 }));
+    const t0 = S("text", { x: mid, y: H - 6, "text-anchor": "middle", "font-size": 11, fill: css("--muted") });
+    t0.textContent = "0";
+    svg.appendChild(t0);
+    const box2 = box;
+    group.forEach((idx, k) => {
+      const a = rewards[k] - mean;
+      const y = padT + k * rowH + (rowH - 18) / 2;
+      const w = Math.abs(a / maxA) * halfW;
+      let path;
+      if (a >= 0) path = S("path", { d: rightRoundedRect(mid, y, Math.max(w, 1), 18, 4), fill: css("--div-pos") });
+      else path = S("path", { d: leftRoundedRect(mid - w, y, Math.max(w, 1), 18, 4), fill: css("--div-neg") });
+      svg.appendChild(path);
+      const name = S("text", { x: padL - 10, y: y + 13.5, "text-anchor": "end", "font-size": 12.5, fill: css("--ink-2") });
+      const ans = ANSWERS[idx];
+      name.textContent = `${ans.correct ? "✓" : "✗"} “${ans.txt.length > 24 ? ans.txt.slice(0, 24) + "…" : ans.txt}”`;
+      svg.appendChild(name);
+      const hit = S("rect", { x: 0, y: padT + k * rowH, width: W, height: rowH, fill: "transparent", tabindex: 0 });
+      svg.appendChild(hit);
+      attachTooltip(box2, hit, `<strong>“${ans.txt}”</strong><br>${ans.correct ? "✓ verifier: correct" : "✗ verifier: wrong"}${ans.words <= 3 ? " · concise bonus +0.25" : ""}<br>reward ${rewards[k].toFixed(2)} − mean ${mean.toFixed(2)} = advantage ${(a >= 0 ? "+" : "") + a.toFixed(2)}`);
+    });
+    box.appendChild(svg);
+    tableView("grpo-adv-table", ["Sample", "Completion", "Reward", "Advantage"],
+      group.map((idx, k) => [k + 1, ANSWERS[idx].txt, rewards[k].toFixed(2), ((rewards[k] - mean) >= 0 ? "+" : "") + (rewards[k] - mean).toFixed(2)]));
+  }
+
+  function renderAcc() {
+    const box = document.getElementById("grpo-acc-chart");
+    box.innerHTML = "";
+    const W = 640, H = 190, padL = 46, padR = 60, padT = 12, padB = 26;
+    const n = Math.max(history.length, 6);
+    const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Probability of a correct answer over GRPO updates" });
+    for (const f of [0, 0.5, 1]) {
+      const y = padT + (1 - f) * (H - padT - padB);
+      svg.appendChild(S("line", { x1: padL, y1: y, x2: W - padR, y2: y, stroke: f === 0 ? css("--baseline") : css("--grid"), "stroke-width": 1 }));
+      const t = S("text", { x: padL - 8, y: y + 4, "text-anchor": "end", "font-size": 11, fill: css("--muted") });
+      t.textContent = fmtPct(f);
+      svg.appendChild(t);
+    }
+    const xOf = i => padL + (i / (n - 1)) * (W - padL - padR);
+    const yOf = v => padT + (1 - v) * (H - padT - padB);
+    const pts = history.map((v, i) => `${xOf(i)},${yOf(v)}`).join(" ");
+    svg.appendChild(S("polyline", { points: pts, fill: "none", stroke: css("--series-1"), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    const last = history[history.length - 1];
+    const cx = xOf(history.length - 1), cy = yOf(last);
+    svg.appendChild(S("circle", { cx, cy, r: 6, fill: css("--series-1"), stroke: css("--surface"), "stroke-width": 2 }));
+    const lbl = S("text", { x: cx + 10, y: cy + 4, "font-size": 12, "font-weight": 600, fill: css("--ink") });
+    lbl.textContent = fmtPct(last);
+    svg.appendChild(lbl);
+    const xt = S("text", { x: (padL + W - padR) / 2, y: H - 6, "text-anchor": "middle", "font-size": 11, fill: css("--muted") });
+    xt.textContent = "policy updates";
+    svg.appendChild(xt);
+    const box2 = box;
+    history.forEach((v, i) => {
+      const hit = S("rect", { x: xOf(i) - 12, y: padT, width: 24, height: H - padT - padB, fill: "transparent", tabindex: 0 });
+      svg.appendChild(hit);
+      attachTooltip(box2, hit, `after update ${i}: <strong>${fmtPct(v)}</strong> correct`);
+    });
+    box.appendChild(svg);
+    tableView("grpo-acc-table", ["Update", "P(correct)"], history.map((v, i) => [i, fmtPct(v)]));
+  }
+
+  sampleBtn.addEventListener("click", sampleGroup);
+  updateBtn.addEventListener("click", updatePolicy);
+  resetBtn.addEventListener("click", reset);
+  reset();
+})();
+</script>
+</body>
+</html>
