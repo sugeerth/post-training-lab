@@ -1,4 +1,5 @@
 """Split seed_pairs.jsonl into train/eval, stratified by category, deterministic."""
+
 from __future__ import annotations
 
 import json
@@ -23,7 +24,7 @@ def main() -> None:
 
     rng = random.Random(RNG_SEED)
     train, evalset = [], []
-    for cat, items in by_cat.items():
+    for items in by_cat.values():
         rng.shuffle(items)
         evalset.extend(items[:EVAL_PER_CATEGORY])
         train.extend(items[EVAL_PER_CATEGORY:])

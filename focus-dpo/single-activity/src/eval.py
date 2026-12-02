@@ -5,6 +5,7 @@
 
 Outputs results/eval.json (machine-readable) and results/qualitative.md (human-readable).
 """
+
 from __future__ import annotations
 
 import argparse
@@ -58,7 +59,9 @@ def build_chat(tokenizer, user: str) -> str:
 
 
 @torch.no_grad()
-def response_logprob(model, tokenizer, prompt_text: str, response_text: str, device: str) -> tuple[float, int]:
+def response_logprob(
+    model, tokenizer, prompt_text: str, response_text: str, device: str
+) -> tuple[float, int]:
     """Sum logprob of response tokens conditioned on prompt. Returns (logprob, n_tokens)."""
     full = prompt_text + response_text
     enc_full = tokenizer(full, return_tensors="pt").to(device)
@@ -137,11 +140,7 @@ def generate(model, tokenizer, user: str, device: str, max_new_tokens: int = 200
 
 
 def llm_judge(client, prompt: str, resp_a: str, resp_b: str) -> dict:
-    user = (
-        f"Prompt from the person:\n{prompt}\n\n"
-        f"Response A:\n{resp_a}\n\n"
-        f"Response B:\n{resp_b}"
-    )
+    user = f"Prompt from the person:\n{prompt}\n\nResponse A:\n{resp_a}\n\nResponse B:\n{resp_b}"
     msg = client.messages.create(
         model=JUDGE_MODEL,
         max_tokens=200,
@@ -165,7 +164,7 @@ def winrate_vs_base(base_model, dpo_model, tokenizer, eval_rows, device: str) ->
         base_resp = generate(base_model, tokenizer, user, device)
         dpo_resp = generate(dpo_model, tokenizer, user, device)
         completions.append({"prompt": user, "base": base_resp, "dpo": dpo_resp})
-        print(f"  [{i+1}/{len(eval_rows)}] generated")
+        print(f"  [{i + 1}/{len(eval_rows)}] generated")
 
     if not api_key:
         return {
@@ -175,8 +174,9 @@ def winrate_vs_base(base_model, dpo_model, tokenizer, eval_rows, device: str) ->
             "completions": completions,
         }
 
-    import anthropic
     import random
+
+    import anthropic
 
     client = anthropic.Anthropic()
     rng = random.Random(13)
@@ -189,7 +189,7 @@ def winrate_vs_base(base_model, dpo_model, tokenizer, eval_rows, device: str) ->
         try:
             verdict = llm_judge(client, c["prompt"], a, b)
         except Exception as e:
-            print(f"  [{i+1}] judge failed: {e}")
+            print(f"  [{i + 1}] judge failed: {e}")
             continue
         winner = verdict.get("winner", "tie").upper()
         if winner == "TIE":
@@ -202,7 +202,7 @@ def winrate_vs_base(base_model, dpo_model, tokenizer, eval_rows, device: str) ->
             losses += 1
             outcome = "base_win"
         judgements.append({**c, "outcome": outcome, "reason": verdict.get("reason", "")})
-        print(f"  [{i+1}/{len(completions)}] {outcome}")
+        print(f"  [{i + 1}/{len(completions)}] {outcome}")
 
     n = wins + losses + ties
     return {
@@ -255,9 +255,9 @@ def main() -> None:
         tokenizer.pad_token = tokenizer.eos_token
 
     print("[load] base model")
-    base = AutoModelForCausalLM.from_pretrained(
-        args.base, torch_dtype=dtype, attn_implementation="eager"
-    ).to(device)
+    base = AutoModelForCausalLM.from_pretrained(args.base, torch_dtype=dtype, attn_implementation="eager").to(
+        device
+    )
     base.eval()
 
     print("[load] dpo adapter")
@@ -274,8 +274,12 @@ def main() -> None:
 
     print("[1/2] reward accuracy (DPO implicit reward + length-normalized logprob)")
     reward = reward_accuracy(dpo, base, tokenizer, eval_rows, device)
-    print(f"      implicit_reward_acc={reward['implicit_reward_accuracy']:.3f}  margin={reward['implicit_reward_mean_margin']:+.3f}")
-    print(f"      length_norm_logprob_acc={reward['length_normalized_logprob_accuracy']:.3f}  margin={reward['length_normalized_mean_margin']:+.4f}")
+    print(
+        f"      implicit_reward_acc={reward['implicit_reward_accuracy']:.3f}  margin={reward['implicit_reward_mean_margin']:+.3f}"
+    )
+    print(
+        f"      length_norm_logprob_acc={reward['length_normalized_logprob_accuracy']:.3f}  margin={reward['length_normalized_mean_margin']:+.4f}"
+    )
 
     print("[2/2] generating base vs DPO completions for win-rate")
     winrate = winrate_vs_base(base, dpo, tokenizer, eval_rows, device)
