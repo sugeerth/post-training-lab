@@ -9,6 +9,7 @@ Appends to data/rlaif_pairs.jsonl. Skips prompts already in the output file.
 
 Requires ANTHROPIC_API_KEY. Falls back to a clear error if missing.
 """
+
 from __future__ import annotations
 
 import json
@@ -104,10 +105,7 @@ def main() -> int:
             try:
                 cand_raw = call_claude(client, CANDIDATE_SYSTEM, prompt)
                 cands = parse_json(cand_raw)
-                judge_input = (
-                    f"Prompt: {prompt}\n\n"
-                    + "\n\n".join(f"{k}: {v}" for k, v in cands.items())
-                )
+                judge_input = f"Prompt: {prompt}\n\n" + "\n\n".join(f"{k}: {v}" for k, v in cands.items())
                 judge_raw = call_claude(client, JUDGE_SYSTEM, judge_input, max_tokens=512)
                 judge = parse_json(judge_raw)
                 ranking = judge["ranking"]
@@ -121,7 +119,7 @@ def main() -> int:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
             f.flush()
             written += 1
-            print(f"[{i+1}/{len(prompts)}] wrote pair (best={ranking[0]}, worst={ranking[-1]})")
+            print(f"[{i + 1}/{len(prompts)}] wrote pair (best={ranking[0]}, worst={ranking[-1]})")
 
     print(f"Done. Wrote {written} new pairs to {OUT}")
     return 0

@@ -1,4 +1,5 @@
 """Render the eval results table into README.md by replacing the marker block."""
+
 from __future__ import annotations
 
 import json

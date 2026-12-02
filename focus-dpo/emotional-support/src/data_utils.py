@@ -2,6 +2,7 @@
 
 TRL >= 0.12 prefers conversational format: prompt/chosen/rejected as lists of {role, content}.
 """
+
 from __future__ import annotations
 
 import json

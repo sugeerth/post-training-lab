@@ -3,11 +3,11 @@
 Designed for Apple Silicon (MPS) but auto-detects CUDA.
 LoRA on q_proj + v_proj (the original LoRA paper's recommendation, fits in MPS unified memory).
 """
+
 from __future__ import annotations
 
 import argparse
 import csv
-import os
 import time
 from pathlib import Path
 
@@ -61,8 +61,7 @@ def main() -> None:
     parser.add_argument("--lr", type=float, default=2e-5)
     parser.add_argument("--beta", type=float, default=0.1)
     parser.add_argument("--grad_accum", type=int, default=4)
-    parser.add_argument("--loss_type", default="sigmoid",
-                        help="sigmoid | ipo | apo_zero | nca_pair")
+    parser.add_argument("--loss_type", default="sigmoid", help="sigmoid | ipo | apo_zero | nca_pair")
     parser.add_argument("--max_len", type=int, default=768)
     parser.add_argument("--lora_r", type=int, default=16)
     parser.add_argument("--lora_alpha", type=int, default=32)
@@ -145,7 +144,7 @@ def main() -> None:
     t0 = time.time()
     trainer.train()
     elapsed = time.time() - t0
-    print(f"[done] training took {elapsed/60:.1f} min")
+    print(f"[done] training took {elapsed / 60:.1f} min")
 
     final_dir = OUT_DIR / "final"
     trainer.save_model(str(final_dir))
