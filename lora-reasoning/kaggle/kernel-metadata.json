@@ -1,0 +1,15 @@
+{
+  "id": "sugmuru/qwen-reasoning-agentic-lora-t4x2",
+  "title": "Qwen Reasoning + Agentic LoRA (T4x2)",
+  "code_file": "qwen-reasoning-train.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

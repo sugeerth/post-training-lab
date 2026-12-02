@@ -1,0 +1,30 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[swe] examples=16 device=mps
+[swe] === BASE ===
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  24%|██▍       | 71/290 [00:00<00:00, 709.91it/s]Loading weights:  96%|█████████▌| 279/290 [00:00<00:00, 1515.00it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1417.03it/s]
+  [base] 5/16 t=29s
+  [base] 10/16 t=59s
+  [base] 15/16 t=101s
+[swe] === TUNED ===
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  21%|██        | 61/290 [00:00<00:00, 608.82it/s]Loading weights:  92%|█████████▏| 267/290 [00:00<00:00, 1452.93it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1373.41it/s]
+  [tuned] 5/16 t=58s
+  [tuned] 10/16 t=130s
+  [tuned] 15/16 t=191s
+{
+  "n": 16,
+  "base": {
+    "diff_format_rate": 0.5,
+    "file_jaccard": 0.0,
+    "exact_file_match": 0.0,
+    "hunk_jaccard": 0.0,
+    "wall_s": 107.84072613716125
+  },
+  "tuned": {
+    "diff_format_rate": 1.0,
+    "file_jaccard": 0.0,
+    "exact_file_match": 0.0,
+    "hunk_jaccard": 0.0,
+    "wall_s": 202.57061004638672
+  }
+}
+[swe] wrote -> /Users/fullfocus/train_model_zoo/results/swebench_proxy_results.json

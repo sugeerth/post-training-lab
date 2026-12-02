@@ -1,0 +1,56 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[mmlu] subset n=216 device=mps
+[mmlu] === BASE ===
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:49,  5.89it/s]Loading weights:  22%|██▏       | 64/290 [00:00<00:00, 285.05it/s]Loading weights:  47%|████▋     | 135/290 [00:00<00:00, 443.67it/s]Loading weights:  71%|███████▏  | 207/290 [00:00<00:00, 534.81it/s]Loading weights:  93%|█████████▎| 270/290 [00:00<00:00, 566.45it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 481.37it/s]
+  [base] 25/216 t=3s
+  [base] 50/216 t=5s
+  [base] 75/216 t=7s
+  [base] 100/216 t=8s
+  [base] 125/216 t=10s
+  [base] 150/216 t=12s
+  [base] 175/216 t=13s
+  [base] 200/216 t=15s
+[mmlu] === TUNED ===
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 50/290 [00:00<00:00, 499.07it/s]Loading weights:  84%|████████▍ | 245/290 [00:00<00:00, 1344.09it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1323.34it/s]
+  [tuned] 25/216 t=3s
+  [tuned] 50/216 t=4s
+  [tuned] 75/216 t=6s
+  [tuned] 100/216 t=8s
+  [tuned] 125/216 t=10s
+  [tuned] 150/216 t=12s
+  [tuned] 175/216 t=13s
+  [tuned] 200/216 t=15s
+[mmlu] base=0.449 tuned=0.417 delta=-0.032 -> /Users/fullfocus/train_model_zoo/results/mmlu_results.json
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[swe] examples=16 device=mps
+[swe] === BASE ===
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   6%|▌         | 18/290 [00:00<00:01, 179.69it/s]Loading weights:  63%|██████▎   | 183/290 [00:00<00:00, 1034.76it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1157.91it/s]
+  [base] 5/16 t=27s
+  [base] 10/16 t=77s
+  [base] 15/16 t=126s
+[swe] === TUNED ===
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 75/290 [00:00<00:00, 743.05it/s]Loading weights:  99%|█████████▉| 287/290 [00:00<00:00, 1548.14it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1438.97it/s]
+  [tuned] 5/16 t=60s
+  [tuned] 10/16 t=123s
+  [tuned] 15/16 t=185s
+{
+  "n": 16,
+  "base": {
+    "diff_format_rate": 0.5,
+    "file_jaccard": 0.0,
+    "exact_file_match": 0.0,
+    "hunk_jaccard": 0.0,
+    "wall_s": 133.37671899795532
+  },
+  "tuned": {
+    "diff_format_rate": 1.0,
+    "file_jaccard": 0.0,
+    "exact_file_match": 0.0,
+    "hunk_jaccard": 0.0,
+    "wall_s": 197.3309268951416
+  }
+}
+[swe] wrote -> /Users/fullfocus/train_model_zoo/results/swebench_proxy_results.json
+[interp] -> /Users/fullfocus/train_model_zoo/results/interp_summary.json
+[interp] -> /Users/fullfocus/train_model_zoo/results/interp_summary.md
+[report] -> /Users/fullfocus/train_model_zoo/REPORT.md
