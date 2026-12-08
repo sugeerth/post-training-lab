@@ -1,8 +1,38 @@
 # post-training-lab
 
+[![ci](https://github.com/sugeerth/post-training-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/sugeerth/post-training-lab/actions/workflows/ci.yml)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sugeerth/post-training-lab/blob/main/dpo-from-scratch/run_colab.ipynb)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 **Post-training small open models with SFT, DPO and GRPO, from the loss function up to a full
 pipeline.** Five projects that used to live in six repos, ordered from "read it in one sitting" to
 "run the whole thing".
+
+## Start here
+
+Open the notebook above on a free Colab T4 GPU. It fine-tunes Qwen2.5-0.5B with DPO and LoRA in
+about 35 minutes, is self-contained, and installs its own dependencies.
+
+No GPU? `finetuning-walkthrough/` runs the whole sequence on a 135M-parameter model on a laptop.
+
+## The path through the repo
+
+```mermaid
+flowchart LR
+    S["SFT: learn the task"] --> R["Preferences: which answer is better"]
+    R --> D["DPO: shift toward preferred answers"]
+    D --> G["GRPO: reward from a checker"]
+    G --> E["Evaluate against the baseline"]
+```
+
+| Stage | Read the idea | Run it small | Run it for real |
+|---|---|---|---|
+| SFT | `finetuning-walkthrough/` | `finetuning-walkthrough/` | `lora-reasoning/`, `pipeline/` |
+| DPO | `dpo-from-scratch/` | `finetuning-walkthrough/` | `focus-dpo/`, `pipeline/` |
+| GRPO | `finetuning-walkthrough/` | `finetuning-walkthrough/` | `pipeline/` |
+| Evaluation | `dpo-from-scratch/` | `focus-dpo/` | `pipeline/` |
+
+## What's inside
 
 | Folder | What it is | Model | Start here if you want to |
 |---|---|---|---|
@@ -14,12 +44,6 @@ pipeline.** Five projects that used to live in six repos, ordered from "read it 
 
 Each folder is self-contained: its own README, dependencies and results. Nothing is imported
 across folders.
-
-## Try it in Colab
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sugeerth/post-training-lab/blob/main/dpo-from-scratch/run_colab.ipynb)
-
-[`dpo-from-scratch/run_colab.ipynb`](dpo-from-scratch/run_colab.ipynb) fine-tunes Qwen2.5-0.5B with DPO and LoRA on a free Colab T4 GPU in about 35 minutes. It is self-contained and installs its own dependencies.
 
 ## The two `focus-dpo` variants
 
