@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python -m pip install pyyaml numpy pytest
+      - run: python -m pip install pyyaml numpy requests pytest
       - run: python -m pytest -q tests/
 
   focus-dpo:
