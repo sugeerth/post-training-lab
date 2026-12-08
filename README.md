@@ -26,7 +26,7 @@ so the results in each folder stay tied to the exact code that produced them.
 
 ```bash
 # pipeline: runs without the GPU stack
-cd pipeline && pip install pyyaml numpy pytest && pytest -q tests/
+cd pipeline && pip install pyyaml numpy requests pytest && pytest -q tests/
 
 # dpo-from-scratch: needs torch and trl
 cd dpo-from-scratch && pip install -r requirements.txt && pytest -q test_dpo_loss.py
