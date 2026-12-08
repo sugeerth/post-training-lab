@@ -15,6 +15,12 @@ pipeline.** Five projects that used to live in six repos, ordered from "read it 
 Each folder is self-contained: its own README, dependencies and results. Nothing is imported
 across folders.
 
+## Try it in Colab
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sugeerth/post-training-lab/blob/main/dpo-from-scratch/run_colab.ipynb)
+
+[`dpo-from-scratch/run_colab.ipynb`](dpo-from-scratch/run_colab.ipynb) fine-tunes Qwen2.5-0.5B with DPO and LoRA on a free Colab T4 GPU in about 35 minutes. It is self-contained and installs its own dependencies.
+
 ## The two `focus-dpo` variants
 
 `focus-dpo/emotional-support` and `focus-dpo/single-activity` share the same training and
